@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dark Phoenix Adventure | Official Mountain Trip Organizer</title>
+    <meta name="description"
+        content="Official Open Trip & Private Trip Pendakian Gunung dari Jabodetabek (Gunung Luhur, Papandayan, Gunung Gede, dan Gunung Pangrango). Menembus Gelapnya Jalur Malam Menuju Cahaya Puncak." />
+    <meta property="og:title" content="Dark Phoenix Adventure | Open Trip & Private Trip Gunung" />
+    <meta property="og:description"
+        content="Pendaftaran resmi Open Trip Gunung Luhur, Papandayan, Gunung Gede, dan Gunung Pangrango dari Jabodetabek. Fasilitas lengkap, aman untuk pemula, dan pembayaran otomatis via Mayar.id." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="LOGO%20DARK%20PHOENIX.jpeg" />
+    <link rel="icon" type="image/jpeg" href="LOGO DARK PHOENIX.jpeg" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel, Lora, & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Konfigurasi Design Tokens Resmi Dark Phoenix Adventure -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#1E2229',
+                        ember: '#F25C05',
+                        emberHover: '#D94E00',
+                        gold: '#F59E0B',
+                        cream: '#F4F4F0',
+                        cardDark: '#252A34',
+                        inputDark: 'rgba(13, 15, 20, 0.85)',
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        lora: ['Lora', 'serif'],
+                        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #1E2229;
+            color: #F4F4F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.85) sepia(0.45) saturate(3) hue-rotate(350deg);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen antialiased selection:bg-ember selection:text-cream overflow-x-hidden">
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastBox"
+        class="fixed top-5 right-5 z-50 max-w-sm transform transition-all duration-300 translate-x-[120%] opacity-0 pointer-events-none">
+        <div
+            class="flex items-start gap-3 px-4 py-3.5 rounded-xl border border-gold/70 bg-[#14171D]/95 shadow-2xl backdrop-blur-md">
+            <div class="mt-0.5 text-gold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <div class="flex-1">
+                <h4 id="toastTitle" class="text-sm font-semibold text-cream">Pemberitahuan</h4>
+                <p id="toastMessage" class="text-xs text-cream/85 mt-0.5 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-40 border-b border-gold/30 bg-[#14171D]/95 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#beranda" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full overflow-hidden border border-gold/80 bg-[#14171D] shrink-0">
+                    <img id="navLogoImg" src="LOGO DARK PHOENIX.jpeg" alt="Logo Dark Phoenix Adventure"
+                        class="w-full h-full object-cover scale-[1.42]"
+                        onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='phoenix.jpeg';}else{this.onerror=null;this.src='https://placehold.co/100x100/14171D/F59E0B?text=DPO';}" />
+                </div>
+                <div>
+                    <span
+                        class="font-cinzel font-bold text-sm sm:text-base tracking-wider text-cream block leading-none">DARK
+                        PHOENIX</span>
+                    <span class="text-[10px] font-bold tracking-[0.22em] text-gold uppercase">Adventure</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center gap-5 text-xs font-semibold uppercase tracking-wider text-cream/85">
+                <a href="#beranda" class="hover:text-gold transition">Beranda</a>
+                <a href="#jadwal-trip" class="hover:text-gold transition">Open Trip</a>
+                <a href="#galeri-momen" class="hover:text-gold transition">Galeri</a>
+                <a href="#keunggulan" class="hover:text-gold transition">Keunggulan</a>
+                <a href="#private-trip" class="hover:text-gold transition">Private Trip</a>
+                <a href="#faq" class="hover:text-gold transition">FAQ</a>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <a href="https://wa.me/6289506151793" target="_blank" rel="noopener noreferrer"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ember hover:bg-emberHover text-cream text-xs font-bold uppercase tracking-wider transition shadow">
+                    <span>Hubungi Admin</span>
+                </a>
+                <button type="button" id="mobileMenuBtn" aria-label="Buka menu navigasi"
+                    class="md:hidden p-2 rounded-xl bg-cardDark border border-gold/40 text-cream">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobileMenu"
+            class="hidden md:hidden border-t border-gold/25 bg-[#14171D] px-4 py-3 space-y-2 text-xs font-semibold uppercase tracking-wider">
+            <a href="#beranda" class="block py-2 text-cream/90 hover:text-gold">Beranda</a>
+            <a href="#jadwal-trip" class="block py-2 text-cream/90 hover:text-gold">Katalog Open Trip</a>
+            <a href="#galeri-momen" class="block py-2 text-cream/90 hover:text-gold">Galeri Momen</a>
+            <a href="#keunggulan" class="block py-2 text-cream/90 hover:text-gold">Keunggulan</a>
+            <a href="#private-trip" class="block py-2 text-cream/90 hover:text-gold">Request Private Trip</a>
+            <a href="#faq" class="block py-2 text-cream/90 hover:text-gold">FAQ Pendakian</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="beranda"
+        class="relative overflow-hidden border-b border-gold/30 bg-gradient-to-b from-[#13161C] via-[#1E2229] to-[#1E2229]">
+        <div
+            class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20 text-center flex flex-col items-center">
+            <div class="mb-6 flex flex-col items-center">
+                <div
+                    class="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-[3px] border-gold/90 bg-[#14171D] shadow-2xl mx-auto drop-shadow-[0_14px_30px_rgba(242,92,5,0.45)]">
+                    <img id="heroLogoImg" src="LOGO DARK PHOENIX.jpeg" alt="Emblem Resmi Dark Phoenix Adventure"
+                        class="w-full h-full object-cover scale-[1.42]"
+                        onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='phoenix.jpeg';}else{this.onerror=null;this.src='https://placehold.co/240x240/14171D/F59E0B?text=DARK+PHOENIX';}" />
+                </div>
+            </div>
+
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ember/15 border border-ember text-ember text-xs font-bold tracking-widest uppercase mb-4">
+                <span class="w-2 h-2 rounded-full bg-ember animate-pulse"></span>
+                <span>Official Mountain Trip Organizer • Est. 2026</span>
+            </div>
+
+            <h1
+                class="font-cinzel text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-wide text-cream leading-tight max-w-4xl">
+                DARK PHOENIX Adventure
+            </h1>
+
+            <p class="font-lora italic text-lg sm:text-2xl text-gold mt-3 max-w-2xl">
+                “Menembus Gelapnya Jalur Malam Menuju Cahaya Puncak”
+            </p>
+
+            <p class="text-sm sm:text-base text-cream/80 mt-4 max-w-2xl leading-relaxed">
+                Penyelenggara Open Trip & Private Trip pendakian gunung dari Jabodetabek (Tangerang, Jakarta, Bekasi).
+                Aman untuk pemula, fasilitas lengkap, dan penuh kebersamaan.
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+                <a href="#jadwal-trip"
+                    class="px-6 py-3.5 rounded-xl bg-ember hover:bg-emberHover text-cream font-cinzel font-bold text-sm tracking-wider uppercase shadow-[0_8px_25px_rgba(242,92,5,0.45)] transition">
+                    Jelajahi Jadwal Open Trip
+                </a>
+                <a href="#private-trip"
+                    class="px-6 py-3.5 rounded-xl bg-cardDark hover:bg-white/10 border border-gold/50 text-gold font-semibold text-sm transition">
+                    Request Private Trip
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- KATALOG DESTINASI OPEN TRIP -->
+    <section id="jadwal-trip" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-ember">Katalog Perjalanan</span>
+                <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-cream mt-1">Destinasi Open Trip Pilihan</h2>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="flex flex-wrap gap-2" id="tripFilterButtons">
+                <button type="button" data-filter="all"
+                    class="filter-btn px-4 py-2 rounded-xl bg-ember text-cream text-xs font-bold transition">Semua
+                    Trip</button>
+                <button type="button" data-filter="tektok"
+                    class="filter-btn px-4 py-2 rounded-xl bg-cardDark border border-gold/35 text-cream/80 hover:text-cream text-xs font-semibold transition">Tektok
+                    (1 Hari)</button>
+                <button type="button" data-filter="camp"
+                    class="filter-btn px-4 py-2 rounded-xl bg-cardDark border border-gold/35 text-cream/80 hover:text-cream text-xs font-semibold transition">Camp
+                    (2H1M)</button>
+                <button type="button" data-filter="coming-soon"
+                    class="filter-btn px-4 py-2 rounded-xl bg-cardDark border border-gold/35 text-cream/80 hover:text-cream text-xs font-semibold transition">Coming
+                    Soon</button>
+            </div>
+        </div>
+
+        <!-- Container Grid Katalog Trip -->
+        <div id="tripCatalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- GALERI MOMEN PENDAKIAN -->
+    <section id="galeri-momen" class="border-t border-gold/25 bg-[#15181F] py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-ember">Jejak Langkah & Cahaya
+                        Puncak</span>
+                    <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-cream mt-1">Galeri Momen Pendakian</h2>
+                </div>
+                <a href="https://www.instagram.com/darkphoenix_adventure?cnvx=MTFlMHlsd3FsdWk1ZA==" target="_blank"
+                    rel="noopener noreferrer" class="text-xs font-semibold text-gold hover:text-ember transition">
+                    Lihat Dokumentasi Lengkap di @darkphoenix.adventure →
+                </a>
+            </div>
+
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div role="button" tabindex="0" class="gallery-card cursor-pointer group relative rounded-2xl overflow-hidden border border-gold/35 hover:border-ember bg-cardDark aspect-[4/3] transition">
+                    <img src="gambar/gede.jpg"
+                        alt="Golden Sunrise Puncak Gunung Gede"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#14171D] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3 left-3 right-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gold">Golden Sunrise</span>
+                        <p class="text-xs font-semibold text-cream">Puncak Gunung Gede 2.958 MDPL</p>
+                    </div>
+                </div>
+
+                <div role="button" tabindex="0" class="gallery-card cursor-pointer group relative rounded-2xl overflow-hidden border border-gold/35 hover:border-ember bg-cardDark aspect-[4/3] transition">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80"
+                        alt="Lautan Awan Gunung Luhur"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#14171D] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3 left-3 right-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-ember">Tektok One Day
+                            Trip</span>
+                        <p class="text-xs font-semibold text-cream">Lautan Awan Gunung Luhur 1.750 MDPL</p>
+                    </div>
+                </div>
+
+                <div role="button" tabindex="0" class="gallery-card cursor-pointer group relative rounded-2xl overflow-hidden border border-gold/35 hover:border-ember bg-cardDark aspect-[4/3] transition">
+                    <img src="gambar/papandayan.jpg"
+                        alt="Hutan Mati dan Tegal Alun Papandayan"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#14171D] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3 left-3 right-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gold">Night Trekking</span>
+                        <p class="text-xs font-semibold text-cream">Hutan Mati & Tegal Alun Papandayan</p>
+                    </div>
+                </div>
+
+                <div role="button" tabindex="0" class="gallery-card cursor-pointer group relative rounded-2xl overflow-hidden border border-gold/35 hover:border-ember bg-cardDark aspect-[4/3] transition">
+                    <img src="gambar/pangrango.jpg"
+                        alt="Puncak Pangrango dan Lembah Mandalawangi"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#14171D] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3 left-3 right-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-ember">3.019 MDPL</span>
+                        <p class="text-xs font-semibold text-cream">Puncak Pangrango & Lembah Mandalawangi</p>
+                    </div>
+                </div>
+
+                <div role="button" tabindex="0" class="gallery-card cursor-pointer group relative rounded-2xl overflow-hidden border border-gold/35 hover:border-ember bg-cardDark aspect-[4/3] transition">
+                    <img src="gambar/ciremai.jpeg"
+                        alt="Puncak Gunung Ciremai Via Apuy"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#14171D] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3 left-3 right-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gold">3.078 MDPL • Atap Jabar</span>
+                        <p class="text-xs font-semibold text-cream">Gunung Ciremai Via Apuy</p>
+                    </div>
+                </div>
+
+                <div role="button" tabindex="0" class="gallery-card cursor-pointer group relative rounded-2xl overflow-hidden border border-gold/35 hover:border-ember bg-cardDark aspect-[4/3] transition">
+                    <img src="gambar/cikuray.jpeg"
+                        alt="Lautan Awan Gunung Cikuray Garut"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#14171D] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3 left-3 right-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-ember">2.821 MDPL • Garut</span>
+                        <p class="text-xs font-semibold text-cream">Lautan Awan Gunung Cikuray</p>
+                    </div>
+                </div>
+
+                <div role="button" tabindex="0" class="gallery-card cursor-pointer group relative rounded-2xl overflow-hidden border border-gold/35 hover:border-ember bg-cardDark aspect-[4/3] transition">
+                    <img src="gambar/patuha.jpeg"
+                        alt="Puncak Sunan Ibu Gunung Patuha Ciwidey"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#14171D] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3 left-3 right-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gold">2.434 MDPL • Ciwidey</span>
+                        <p class="text-xs font-semibold text-cream">Sunrise Sunan Ibu Gunung Patuha</p>
+                    </div>
+                </div>
+
+                <div role="button" tabindex="0" class="gallery-card cursor-pointer group relative rounded-2xl overflow-hidden border border-gold/35 hover:border-ember bg-cardDark aspect-[4/3] transition">
+                    <img src="gambar/malabar.jpeg"
+                        alt="Puncak Besar Gunung Malabar Bandung"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                        loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#14171D] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-3 left-3 right-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-ember">2.343 MDPL • Bandung</span>
+                        <p class="text-xs font-semibold text-cream">Puncak Besar Gunung Malabar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN DARK PHOENIX Adventure -->
+    <section id="keunggulan" class="border-y border-gold/25 bg-[#1E2229] py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-ember">Kenapa Mendaki Bersama Kami?</span>
+                <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-cream mt-1">Standar Layanan Dark Phoenix</h2>
+            </div>
+            <div id="featuresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- FORMULIR REQUEST PRIVATE TRIP -->
+    <section id="private-trip" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-ember">Custom Group & Komunitas</span>
+                <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-cream">Request Private Trip</h2>
+                <p class="text-sm text-cream/80 leading-relaxed">
+                    Ingin mendaki khusus bersama rombongan kantor, kampus, keluarga, atau sahabat dengan jadwal dan
+                    titik jemput fleksibel? Ajukan simulasi jadwalmu di sini.
+                </p>
+                <div class="p-4 rounded-2xl bg-cardDark border border-gold/35 space-y-2 text-xs text-cream/85">
+                    <p class="font-bold text-gold">Keuntungan Private Trip:</p>
+                    <ul class="space-y-1.5 list-disc list-inside marker:text-ember">
+                        <li>Bebas pilih tanggal keberangkatan (Weekday / Weekend)</li>
+                        <li>Titik penjemputan khusus area Jabodetabek</li>
+                        <li>Rasio guide & porter disesuaikan kebutuhan rombongan</li>
+                    </ul>
+                </div>
+            </div>
+
+            <form id="privateTripForm"
+                class="lg:col-span-7 rounded-2xl bg-cardDark border border-gold/45 p-5 sm:p-7 space-y-4 shadow-xl">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1">Nama
+                            Koordinator *</label>
+                        <input type="text" id="privNama" required placeholder="Nama lengkap kamu"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-sm focus:outline-none focus:border-ember" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1">Destinasi
+                            Gunung *</label>
+                        <input type="text" id="privGunung" required placeholder="Contoh: Gunung Pangrango / Gede / Prau"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-sm focus:outline-none focus:border-ember" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1">Rencana
+                            Tanggal *</label>
+                        <input type="date" id="privTanggal" required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-sm focus:outline-none focus:border-ember" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1">Estimasi
+                            Peserta (Pax) *</label>
+                        <input type="number" id="privPax" min="4" max="50" value="8" required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-sm focus:outline-none focus:border-ember" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1">Titik Jemput &
+                        Catatan Tambahan</label>
+                    <textarea id="privCatatan" rows="2"
+                        placeholder="Contoh: Jemput di Tangerang, butuh sewa tenda & porter logistik"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-sm focus:outline-none focus:border-ember"></textarea>
+                </div>
+                <button type="submit"
+                    class="w-full py-3.5 rounded-xl bg-ember hover:bg-emberHover text-cream font-cinzel font-bold text-sm tracking-wider uppercase transition shadow-lg">
+                    Konsultasi Private Trip via WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section id="faq" class="border-t border-gold/25 bg-[#15181F] py-12 sm:py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-ember">Pertanyaan Umum</span>
+                <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-cream mt-1">FAQ Pendakian</h2>
+            </div>
+            <div id="faqListContainer" class="space-y-3"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gold/30 bg-[#111318] py-10 px-4 text-center">
+        <p class="font-cinzel text-base font-bold text-cream tracking-wider">DARK PHOENIX Adventure</p>
+        <p class="font-lora italic text-xs text-gold mt-1">“Menembus Gelapnya Jalur Malam Menuju Cahaya Puncak”</p>
+        <p class="text-xs text-cream/65 mt-4">
+            Instagram: <a href="https://www.instagram.com/darkphoenix_adventure?lqvp=MTFlMHlsd3FsdWk1ZA=="
+                target="_blank" rel="noopener noreferrer"
+                class="text-cream hover:text-ember transition">@darkphoenix.adventure</a>
+            • WhatsApp Admin: <a href="https://wa.me/6289506151793" target="_blank" rel="noopener noreferrer"
+                class="text-cream hover:text-ember transition">0895-0615-1793</a>
+        </p>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/6289506151793?text=Halo%20Admin%20Dark%20Phoenix%20Adventure%2C%20saya%20ingin%20tanya%20jadwal%20dan%20ketersediaan%20seat%20Open%20Trip."
+        target="_blank" rel="noopener noreferrer" aria-label="Tanya Admin via WhatsApp"
+        class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-[0_10px_28px_rgba(16,185,129,0.45)] border border-emerald-300/40 transition transform hover:scale-105">
+        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+            <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+        </svg>
+        <span class="hidden sm:inline">Tanya Admin</span>
+    </a>
+
+    <!-- MODAL WAITING LIST / BOOKING CEPAT -->
+    <div id="bookingModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div
+            class="relative w-full max-w-lg rounded-2xl bg-[#14171D] border-2 border-gold p-5 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between gap-3 border-b border-gold/25 pb-3">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-ember">Reservasi & Waiting
+                        List</span>
+                    <h3 id="modalTripTitle" class="font-cinzel text-lg font-bold text-cream mt-0.5">Nama Gunung</h3>
+                </div>
+                <button type="button" id="closeBookingModalBtn"
+                    class="w-8 h-8 rounded-lg bg-inputDark border border-gold/40 text-cream hover:text-ember">✕</button>
+            </div>
+
+            <form id="quickBookingForm" class="space-y-3.5 text-sm">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gold mb-1">Pilih Paket / Kategori *</label>
+                    <select id="modalPaketSelect"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-xs sm:text-sm"></select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gold mb-1">Nama Lengkap *</label>
+                        <input type="text" id="modalNama" required placeholder="Nama sesuai identitas"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-xs sm:text-sm" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gold mb-1">Jumlah Peserta (Pax)
+                            *</label>
+                        <input type="number" id="modalPax" min="1" max="17" value="1" required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-xs sm:text-sm" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gold mb-1">Rencana Tanggal *</label>
+                    <input type="date" id="modalTanggal" required
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-xs sm:text-sm" />
+                </div>
+                <div
+                    class="p-3 rounded-xl bg-inputDark border border-gold/30 flex items-center justify-between text-xs">
+                    <span class="text-cream/75">Estimasi Total Biaya:</span>
+                    <span id="modalTotalEstimate" class="font-bold text-gold text-sm">Rp0</span>
+                </div>
+                <button type="submit"
+                    class="w-full py-3.5 rounded-xl bg-ember hover:bg-emberHover text-cream font-cinzel font-bold text-xs sm:text-sm uppercase tracking-wider transition">
+                    Lanjut Konfirmasi ke WhatsApp Admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX GALERI MOMEN -->
+    <div id="galleryLightbox"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <button type="button" id="lightboxCloseBtn" aria-label="Tutup galeri"
+            class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#14171D]/90 border border-gold/50 text-cream hover:text-ember hover:border-ember text-lg font-bold transition flex items-center justify-center">
+            ✕
+        </button>
+
+        <button type="button" id="lightboxPrevBtn" aria-label="Foto sebelumnya"
+            class="absolute left-3 sm:left-6 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#14171D]/85 border border-gold/45 text-cream hover:text-gold hover:border-gold text-xl font-bold transition flex items-center justify-center">
+            ‹
+        </button>
+
+        <div class="relative max-w-4xl w-full flex flex-col items-center">
+            <img id="lightboxImage" src="" alt=""
+                class="max-h-[75vh] w-auto max-w-full object-contain rounded-2xl border border-gold/45 shadow-2xl bg-[#14171D]" />
+            <div class="mt-3 text-center px-4">
+                <span id="lightboxBadge" class="text-[11px] font-bold uppercase tracking-widest text-gold"></span>
+                <p id="lightboxCaption" class="font-cinzel text-sm sm:text-base font-bold text-cream mt-0.5"></p>
+                <p id="lightboxCounter" class="text-xs text-cream/60 mt-1"></p>
+            </div>
+        </div>
+
+        <button type="button" id="lightboxNextBtn" aria-label="Foto berikutnya"
+            class="absolute right-3 sm:right-6 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#14171D]/85 border border-gold/45 text-cream hover:text-gold hover:border-gold text-xl font-bold transition flex items-center justify-center">
+            ›
+        </button>
+    </div>
+
+    <!-- DATA & KONFIGURASI KONTEN -->
+    <script>
+        const DPO_CONFIG = {
+            adminWa: '6289506151793',
+            trips: [
+                {
+                    id: 'luhur',
+                    category: 'tektok',
+                    badge: 'Tektok • Isuzu Elf Long',
+                    mdpl: '1.750 MDPL',
+                    title: 'Gunung Luhur Sukamakmur',
+                    subtitle: 'One Day Trip • Golden Sunrise & Lautan Awan',
+                    priceLabel: 'Mulai Rp270.000 / pax',
+                    quotaInfo: 'Kuota Min. 13 Pax • Maks. 17 Pax',
+                    formUrl: 'gunung_luhur_form.html',
+                    highlights: [
+                        'MP Bekasi Rp270rb | Jakarta Rp280rb | Tangerang Rp290rb',
+                        'Armada Isuzu Elf Long 19 Seat nyaman',
+                        'Checkout pembayaran QRIS/VA via Mayar.id'
+                    ],
+                    packages: [
+                        { label: 'MP Bekasi (Bekasi Barat / Jatibening) - Rp270.000/pax', price: 270000 },
+                        { label: 'MP Jakarta (Cawang UKI / Semanggi) - Rp280.000/pax', price: 280000 },
+                        { label: 'MP Tangerang (TangCity / Alam Sutera) - Rp290.000/pax', price: 290000 }
+                    ]
+                },
+                {
+                    id: 'papandayan',
+                    category: 'tektok',
+                    badge: 'Tektok • Via Camp David',
+                    mdpl: '2.665 MDPL',
+                    title: 'Gunung Papandayan Garut',
+                    subtitle: 'One Day Trip • Hutan Mati & Tegal Alun',
+                    priceLabel: 'Mulai Rp245.000 / pax',
+                    quotaInfo: 'MP Jabodetabek / Basecamp Garut',
+                    formUrl: 'papandayan_tektok.html',
+                    highlights: [
+                        'Kawah Mas, Hutan Mati & Sabana Pondok Saladah',
+                        'Padang Edelweiss Tegal Alun',
+                        'Tersedia paket Full Transport & Non-Transport'
+                    ],
+                    packages: [
+                        { label: 'Paket Jabodetabek (Full Transport PP) - Rp425.000/pax', price: 425000 },
+                        { label: 'Paket Basecamp Camp David Garut - Rp245.000/pax', price: 245000 }
+                    ]
+                },
+                {
+                    id: 'gede',
+                    category: 'camp',
+                    categories: ['tektok', 'camp'],
+                    badge: 'Tektok & Camp 2H1M • Via Putri',
+                    mdpl: '2.958 MDPL',
+                    title: 'Gunung Gede',
+                    subtitle: 'Tektok (1 Hari) & Camp 2H1M • Alun-Alun Surya Kencana',
+                    priceLabel: 'Mulai Rp285.000 / pax',
+                    quotaInfo: 'Jalur Gunung Putri • Include Simaksi TNGGP',
+                    formUrl: 'gunung_gede_form.html',
+                    highlights: [
+                        'Tersedia 2 pilihan: Tektok (1 Hari) & Camp 2H1M (Surya Kencana)',
+                        'Summit Attack Puncak Gede 2.958 MDPL & Golden Sunrise',
+                        'Termasuk Simaksi Resmi TNGGP, Guide, P3K & Logistik'
+                    ],
+                    packages: [
+                        { label: 'Tektok • Paket Basecamp Gunung Putri - Rp285.000/pax', price: 285000 },
+                        { label: 'Tektok • Paket Jabodetabek (Full Transport PP) - Rp395.000/pax', price: 395000 },
+                        { label: 'Camp 2H1M • Paket Basecamp Gunung Putri - Rp365.000/pax', price: 365000 },
+                        { label: 'Camp 2H1M • Paket Jabodetabek (Full Transport PP) - Rp485.000/pax', price: 485000 }
+                    ]
+                },
+                {
+                    id: 'pangrango',
+                    category: 'camp',
+                    categories: ['tektok', 'camp'],
+                    badge: 'Tektok & Camp 2H1M • Via Cibodas',
+                    mdpl: '3.019 MDPL',
+                    title: 'Gunung Pangrango',
+                    subtitle: 'Tektok (1 Hari) & Camp 2H1M • Lembah Mandalawangi',
+                    priceLabel: 'Mulai Rp295.000 / pax',
+                    quotaInfo: 'Jalur Cibodas • Include Simaksi TNGGP',
+                    formUrl: 'gunung_pangrango_form.html',
+                    highlights: [
+                        'Tersedia 2 pilihan: Tektok (1 Hari) & Camp 2H1M (Kandang Badak)',
+                        'Puncak Mandalawangi 3.019 MDPL & Lembah Mandalawangi',
+                        'Termasuk Simaksi Resmi TNGGP, Guide, P3K & Logistik'
+                    ],
+                    packages: [
+                        { label: 'Tektok • Paket Basecamp Cibodas - Rp295.000/pax', price: 295000 },
+                        { label: 'Tektok • Paket Jabodetabek (Full Transport PP) - Rp405.000/pax', price: 405000 },
+                        { label: 'Camp 2H1M • Paket Basecamp Cibodas - Rp375.000/pax', price: 375000 },
+                        { label: 'Camp 2H1M • Paket Jabodetabek (Full Transport PP) - Rp495.000/pax', price: 495000 }
+                    ]
+                },
+                {
+                    id: 'ciremai',
+                    category: 'camp',
+                    categories: ['camp', 'tektok'],
+                    badge: 'Camp 2H1M & Tektok • Via Apuy',
+                    mdpl: '3.078 MDPL',
+                    title: 'Gunung Ciremai',
+                    subtitle: 'Atap Jawa Barat • Kawah Raksasa & Goa Walet',
+                    priceLabel: 'Mulai Rp315.000 / pax',
+                    quotaInfo: 'Opsi Camp 2H1M & Tektok • Include Simaksi TNGC',
+                    formUrl: 'gunung_ciremai_form.html',
+                    highlights: [
+                        'Puncak tertinggi Jawa Barat (3.078 MDPL) via Apuy Majalengka',
+                        'Include Pick-up Basecamp Apuy – Pos Berod PP & Simaksi TNGC',
+                        'Tersedia opsi Camp 2H1M (Pos 5) dan Tektok 1 Hari'
+                    ],
+                    packages: [
+                        { label: 'Tektok • Paket Basecamp Apuy - Rp315.000/pax', price: 315000 },
+                        { label: 'Camp 2H1M • Paket Basecamp Apuy - Rp385.000/pax', price: 385000 },
+                        { label: 'Camp 2H1M • MP Jabodetabek (Full Transport PP) - Mulai Rp575.000/pax', price: 575000 }
+                    ]
+                },
+                {
+                    id: 'cikuray',
+                    category: 'tektok',
+                    categories: ['tektok', 'camp'],
+                    badge: 'Tektok & Camp 2H1M • Via Pemancar',
+                    mdpl: '2.821 MDPL',
+                    title: 'Gunung Cikuray Garut',
+                    subtitle: 'Tektok (1 Hari) & Camp 2H1M • Lautan Awan Samudra Garut',
+                    priceLabel: 'Mulai Rp255.000 / pax',
+                    quotaInfo: 'Include Ojek Kebun Teh PP & Simaksi Resmi',
+                    formUrl: 'gunung_cikuray_form.html',
+                    highlights: [
+                        'Panorama lautan awan ikonik & bayangan kerucut Cikuray',
+                        'Include ojek lokal perkebunan teh menuju batas hutan PP',
+                        'Tersedia pilihan Tektok (1 Hari) dan Camp 2H1M'
+                    ],
+                    packages: [
+                        { label: 'Tektok • Paket Basecamp Pemancar - Rp255.000/pax', price: 255000 },
+                        { label: 'Tektok • MP Jabodetabek (Full Transport PP) - Mulai Rp435.000/pax', price: 435000 },
+                        { label: 'Camp 2H1M • Paket Basecamp Pemancar - Rp335.000/pax', price: 335000 }
+                    ]
+                },
+                {
+                    id: 'patuha',
+                    category: 'tektok',
+                    categories: ['tektok', 'camp'],
+                    badge: 'Tektok & Camp 2H1M • Via Rancabali',
+                    mdpl: '2.434 MDPL',
+                    title: 'Gunung Patuha Ciwidey',
+                    subtitle: 'Tektok (1 Hari) & Camp 2H1M • Sunrise Sunan Ibu & Kebun Teh',
+                    priceLabel: 'Mulai Rp175.000 / pax',
+                    quotaInfo: 'Ramah Pemula • Seven Summit Jawa Barat',
+                    formUrl: 'gunung_patuha_form.html',
+                    highlights: [
+                        'Golden sunrise ikonik Puncak Sunan Ibu dengan panorama Kawah Putih',
+                        'Jalur perkebunan teh & hutan lumut Ciwidey yang ramah pendaki pemula',
+                        'Tersedia pilihan Tektok (1 Hari) dan Camp 2H1M'
+                    ],
+                    packages: [
+                        { label: 'Tektok • Paket Basecamp Rancabali - Rp175.000/pax', price: 175000 },
+                        { label: 'Tektok • MP Jabodetabek (Full Transport PP) - Mulai Rp335.000/pax', price: 335000 },
+                        { label: 'Camp 2H1M • Paket Basecamp Rancabali - Rp255.000/pax', price: 255000 }
+                    ]
+                },
+                {
+                    id: 'malabar',
+                    category: 'tektok',
+                    categories: ['tektok', 'camp'],
+                    badge: 'Tektok & Camp 2H1M • Via Ciparay',
+                    mdpl: '2.343 MDPL',
+                    title: 'Gunung Malabar Bandung',
+                    subtitle: 'Tektok (1 Hari) & Camp 2H1M • Puncak Besar & Hutan Lumut',
+                    priceLabel: 'Mulai Rp175.000 / pax',
+                    quotaInfo: 'Seven Summit Jawa Barat • Ramah Pemula',
+                    formUrl: 'gunung_malabar_form.html',
+                    highlights: [
+                        'Golden sunrise Puncak Besar Malabar dengan panorama Pegunungan Bandung Selatan',
+                        'Jalur hutan lumut tropis yang asri & ramah pendaki pemula',
+                        'Tersedia pilihan Tektok (1 Hari) dan Camp 2H1M'
+                    ],
+                    packages: [
+                        { label: 'Tektok • Paket Basecamp Malabar - Rp175.000/pax', price: 175000 },
+                        { label: 'Tektok • MP Jabodetabek (Full Transport PP) - Mulai Rp335.000/pax', price: 335000 },
+                        { label: 'Camp 2H1M • Paket Basecamp Malabar - Rp255.000/pax', price: 255000 }
+                    ]
+                },
+                {
+                    id: 'prau',
+                    category: 'coming-soon',
+                    badge: 'Coming Soon • Jawa Tengah',
+                    mdpl: '2.590 MDPL',
+                    title: 'Gunung Prau Dieng',
+                    subtitle: 'Golden Sunrise Terbaik Asia Tenggara',
+                    priceLabel: 'Segera Dibuka',
+                    quotaInfo: 'Ekspedisi Jawa Tengah',
+                    formUrl: '',
+                    highlights: [
+                        'Panorama Sindoro, Sumbing, Merapi & Merbabu',
+                        'Bukit Teletubbies & Telaga Warna Dieng',
+                        'Daftar waiting list untuk info jadwal perdana'
+                    ],
+                    packages: [{ label: 'Waiting List Open Trip Gunung Prau', price: 0 }]
+                }
+            ],
+            features: [
+                { icon: '🧭', title: 'Beginner Friendly', desc: 'Ritme jalan santai dengan briefing keselamatan sebelum mulai trekking.' },
+                { icon: '🚐', title: 'Transportasi Nyaman', desc: 'Penjemputan terkoordinasi dari Tangerang, Jakarta, dan Bekasi.' },
+                { icon: '🪪', title: 'Perizinan Resmi', desc: 'Pengurusan Simaksi & tiket kawasan wisata alam secara legal dan tertib.' },
+                { icon: '📸', title: 'Dokumentasi Trip', desc: 'Abadikan momen golden sunrise bersama tim leader & teman baru.' }
+            ],
+            faqs: [
+                { q: 'Apakah pemula yang belum pernah naik gunung boleh ikut?', a: 'Sangat boleh! Trip tektok seperti Gunung Luhur (1.750 MDPL) dan Papandayan (2.665 MDPL) dirancang ramah untuk pendaki pemula dengan pendampingan penuh oleh Trip Leader dan Sweeper.' },
+                { q: 'Saya daftar sendirian (solo hiker), apakah bisa gabung?', a: 'Bisa banget! Mayoritas peserta Open Trip Dark Phoenix Adventure berangkat sendirian. Kamu akan digabungkan dalam grup WhatsApp H-3 untuk kenalan dan koordinasi sebelum keberangkatan.' },
+                { q: 'Kartu identitas apa saja yang bisa digunakan untuk mendaftar?', a: 'Peserta dapat mendaftar menggunakan KTP, Kartu Pelajar, Kartu Tanda Mahasiswa (KTM), atau SIM/Paspor yang masih berlaku untuk registrasi Simaksi & asuransi resmi.' },
+                { q: 'Di mana saja titik kumpul (Meeting Point) keberangkatan dari Jabodetabek?', a: 'Kami melayani penjemputan dari Tangerang (TangCity / Alam Sutera), Jakarta (Cawang / UKI), dan Bekasi (Bekasi Barat / Jatibening). Tersedia juga paket Meeting Point langsung di Basecamp gunung tujuan.' },
+                { q: 'Bagaimana sistem pembayaran, DP, dan pelunasan trip?', a: 'Peserta cukup membayar DP awal (Rp150.000–Rp200.000/pax tergantung destinasi) melalui QRIS, Virtual Account, atau E-Wallet di Mayar.id untuk mengunci kursi. Pelunasan dilakukan maksimal H-2/H-3 sebelum keberangkatan.' },
+                { q: 'Bagaimana jika peserta berhalangan hadir atau ingin membatalkan trip?', a: 'DP yang sudah masuk tidak dapat di-refund jika pembatalan berasal dari pihak peserta, namun slot kursi dapat dialihkan/digantikan kepada orang lain maksimal H-2 keberangkatan.' },
+                { q: 'Bagaimana jika kuota minimal keberangkatan tidak terpenuhi?', a: 'Jika kuota minimal (misal 13 pax untuk armada Elf Long Gunung Luhur) tidak terpenuhi hingga H-2, peserta berhak memilih jadwal ulang (reschedule), penyesuaian armada, atau refund dana 100%.' },
+                { q: 'Apakah wajib membawa Surat Keterangan Sehat dari dokter?', a: 'Untuk pendakian ke Taman Nasional Gunung Gede Pangrango (TNGGP) baik Gunung Gede via Putri maupun Gunung Pangrango via Cibodas, Surat Keterangan Sehat asli dari dokter/puskesmas/klinik wajib dibawa saat registrasi ulang di Basecamp.' },
+                { q: 'Apakah tersedia penyewaan alat gunung jika belum punya perlengkapan lengkap?', a: 'Tersedia! Tim kami dapat membantu merekomendasikan atau memfasilitasi sewa perlengkapan dasar seperti trekking pole, headlamp, jaket gunung, hingga sleeping bag sebelum hari keberangkatan.' }
+            ]
+        };
+
+        const formatRupiah = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+
+        let toastTimer;
+        function showToast(title, message) {
+            const box = document.getElementById('toastBox');
+            if (!box) return;
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            box.classList.remove('translate-x-[120%]', 'opacity-0');
+            box.classList.add('translate-x-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('translate-x-0', 'opacity-100');
+                box.classList.add('translate-x-[120%]', 'opacity-0');
+            }, 3800);
+        }
+
+        function renderTripCatalog(filter = 'all') {
+            const grid = document.getElementById('tripCatalogGrid');
+            const filtered = filter === 'all'
+                ? DPO_CONFIG.trips
+                : DPO_CONFIG.trips.filter(t => Array.isArray(t.categories) ? t.categories.includes(filter) : t.category === filter);
+
+            grid.innerHTML = filtered.map(trip => {
+                const isComingSoon = trip.category === 'coming-soon';
+                const actionButton = trip.formUrl
+                    ? `<a href="${trip.formUrl}" class="px-4 py-2.5 rounded-xl bg-ember hover:bg-emberHover text-cream text-xs font-bold uppercase tracking-wider transition inline-flex items-center gap-1.5">
+                         <span>Form Daftar</span>
+                         <span>→</span>
+                       </a>`
+                    : `<button type="button" onclick="openBookingModal('${trip.id}')"
+                         class="px-4 py-2.5 rounded-xl bg-charcoal border border-gold/50 text-gold text-xs font-bold uppercase tracking-wider transition">
+                         Waiting List
+                       </button>`;
+
+                return `
+                  <article class="rounded-2xl bg-cardDark border ${isComingSoon ? 'border-gold/25 opacity-90' : 'border-gold/45 hover:border-ember'} p-5 flex flex-col justify-between shadow-xl transition">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-lg ${isComingSoon ? 'bg-gold/15 text-gold' : 'bg-ember/20 text-ember'} text-[11px] font-bold uppercase">${trip.badge}</span>
+                        <span class="text-xs font-mono font-bold text-gold">${trip.mdpl}</span>
+                      </div>
+                      <h3 class="font-cinzel text-lg font-bold text-cream">${trip.title}</h3>
+                      <p class="text-xs text-cream/70 mt-1">${trip.subtitle}</p>
+                      <ul class="mt-4 space-y-1.5 text-xs text-cream/85 border-t border-gold/20 pt-3">
+                        ${trip.highlights.map(item => `<li>• ${item}</li>`).join('')}
+                      </ul>
+                    </div>
+                    <div class="mt-5 pt-3.5 border-t border-gold/25 flex items-center justify-between gap-3">
+                      <div>
+                        <p class="text-sm font-extrabold text-gold">${trip.priceLabel}</p>
+                        <p class="text-[11px] text-cream/60">${trip.quotaInfo}</p>
+                      </div>
+                      ${actionButton}
+                    </div>
+                  </article>
+                `;
+            }).join('');
+        }
+
+        function initTripCatalogFilter() {
+            renderTripCatalog('all');
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.className = 'filter-btn px-4 py-2 rounded-xl bg-cardDark border border-gold/35 text-cream/80 hover:text-cream text-xs font-semibold transition';
+                    });
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl bg-ember text-cream text-xs font-bold transition';
+                    renderTripCatalog(btn.dataset.filter);
+                });
+            });
+        }
+
+        function renderStaticSections() {
+            document.getElementById('featuresGrid').innerHTML = DPO_CONFIG.features.map(f => `
+                <div class="p-5 rounded-2xl bg-cardDark border border-gold/30">
+                  <div class="text-2xl mb-2.5">${f.icon}</div>
+                  <h3 class="font-cinzel text-base font-bold text-gold">${f.title}</h3>
+                  <p class="text-xs text-cream/80 mt-1.5 leading-relaxed">${f.desc}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('faqListContainer').innerHTML = DPO_CONFIG.faqs.map((item, idx) => `
+                <div class="rounded-xl bg-cardDark border border-gold/35 overflow-hidden">
+                  <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm text-cream hover:text-gold transition" data-idx="${idx}">
+                    <span>${item.q}</span>
+                    <span class="faq-icon text-gold font-bold">+</span>
+                  </button>
+                  <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-cream/80 leading-relaxed border-t border-gold/15 pt-3">
+                    ${item.a}
+                  </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.faq-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const answer = btn.nextElementSibling;
+                    const icon = btn.querySelector('.faq-icon');
+                    const isHidden = answer.classList.toggle('hidden');
+                    if (icon) icon.textContent = isHidden ? '+' : '−';
+                });
+            });
+        }
+
+        let activeTrip = null;
+        function openBookingModal(tripId) {
+            activeTrip = DPO_CONFIG.trips.find(t => t.id === tripId);
+            if (!activeTrip) return;
+
+            document.getElementById('modalTripTitle').textContent = `${activeTrip.title} (${activeTrip.mdpl})`;
+            const select = document.getElementById('modalPaketSelect');
+            select.innerHTML = activeTrip.packages.map((p, i) => `<option value="${i}" class="bg-[#14171D]">${p.label}</option>`).join('');
+            updateModalEstimate();
+
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updateModalEstimate() {
+            if (!activeTrip) return;
+            const pkgIdx = Number(document.getElementById('modalPaketSelect').value || 0);
+            const pax = Math.max(1, Number(document.getElementById('modalPax').value || 1));
+            const price = activeTrip.packages[pkgIdx]?.price || 0;
+            document.getElementById('modalTotalEstimate').textContent = price > 0 ? formatRupiah(price * pax) : 'Info Jadwal Menyusul';
+        }
+
+        function initBookingModalHandlers() {
+            const modal = document.getElementById('bookingModal');
+            const quickForm = document.getElementById('quickBookingForm');
+            const closeBookingModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            document.getElementById('closeBookingModalBtn').addEventListener('click', closeBookingModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeBookingModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeBookingModal();
+                }
+            });
+            document.getElementById('modalPaketSelect').addEventListener('change', updateModalEstimate);
+            document.getElementById('modalPax').addEventListener('input', updateModalEstimate);
+
+            quickForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!activeTrip) return;
+                const pkgIdx = Number(document.getElementById('modalPaketSelect').value || 0);
+                const pkgLabel = activeTrip.packages[pkgIdx]?.label || '-';
+                const nama = document.getElementById('modalNama').value.trim();
+                const pax = document.getElementById('modalPax').value;
+                const tanggal = document.getElementById('modalTanggal').value;
+
+                const msg = `Halo Admin Dark Phoenix Adventure, saya ingin daftar Waiting List Open Trip:\n• Destinasi: *${activeTrip.title}*\n• Paket: ${pkgLabel}\n• Nama: ${nama}\n• Jumlah: ${pax} Pax\n• Rencana Tanggal: ${tanggal}`;
+                window.open(`https://wa.me/${DPO_CONFIG.adminWa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+                closeBookingModal();
+                quickForm.reset();
+                showToast('Mengarahkan ke WhatsApp', 'Pesan Waiting List sudah disiapkan untuk Admin Dark Phoenix Adventure.');
+            });
+        }
+
+        function getTodayLocalStr() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function initFormsAndNavigation() {
+            const todayStr = getTodayLocalStr();
+            ['privTanggal', 'modalTanggal'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute('min', todayStr);
+            });
+
+            document.getElementById('privateTripForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nama = document.getElementById('privNama').value.trim();
+                const gunung = document.getElementById('privGunung').value.trim();
+                const tanggal = document.getElementById('privTanggal').value;
+                const pax = document.getElementById('privPax').value;
+                const catatan = document.getElementById('privCatatan').value.trim() || '-';
+
+                const msg = `Halo Admin Dark Phoenix Adventure, saya ingin konsultasi *Private Trip*:\n• Koordinator: ${nama}\n• Gunung: ${gunung}\n• Tanggal: ${tanggal}\n• Estimasi: ${pax} Pax\n• Catatan: ${catatan}`;
+                showToast('Mengarahkan ke WhatsApp', 'Membuka obrolan konsultasi Private Trip dengan Admin...');
+                window.open(`https://wa.me/${DPO_CONFIG.adminWa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            });
+
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+        }
+
+        function initGalleryLightbox() {
+            const lightbox = document.getElementById('galleryLightbox');
+            const imgEl = document.getElementById('lightboxImage');
+            const badgeEl = document.getElementById('lightboxBadge');
+            const captionEl = document.getElementById('lightboxCaption');
+            const counterEl = document.getElementById('lightboxCounter');
+            const closeBtn = document.getElementById('lightboxCloseBtn');
+            const prevBtn = document.getElementById('lightboxPrevBtn');
+            const nextBtn = document.getElementById('lightboxNextBtn');
+            const cards = Array.from(document.querySelectorAll('.gallery-card'));
+            if (!lightbox || !cards.length) return;
+
+            const items = cards.map(card => {
+                const img = card.querySelector('img');
+                const badge = card.querySelector('span');
+                const caption = card.querySelector('p');
+                return {
+                    src: img ? img.src : '',
+                    alt: img ? img.alt : '',
+                    badge: badge ? badge.textContent.trim() : '',
+                    caption: caption ? caption.textContent.trim() : ''
+                };
+            });
+
+            let currentIdx = 0;
+
+            const renderSlide = (idx) => {
+                currentIdx = (idx + items.length) % items.length;
+                const item = items[currentIdx];
+                imgEl.src = item.src;
+                imgEl.alt = item.alt;
+                badgeEl.textContent = item.badge;
+                captionEl.textContent = item.caption;
+                counterEl.textContent = `${currentIdx + 1} / ${items.length}`;
+            };
+
+            const openLightbox = (idx) => {
+                renderSlide(idx);
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+                document.body.classList.add('overflow-hidden');
+            };
+
+            const closeLightbox = () => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.classList.remove('overflow-hidden');
+            };
+
+            cards.forEach((card, idx) => {
+                card.addEventListener('click', () => openLightbox(idx));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openLightbox(idx);
+                    }
+                });
+            });
+
+            closeBtn.addEventListener('click', closeLightbox);
+            prevBtn.addEventListener('click', (e) => { e.stopPropagation(); renderSlide(currentIdx - 1); });
+            nextBtn.addEventListener('click', (e) => { e.stopPropagation(); renderSlide(currentIdx + 1); });
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeLightbox();
+                else if (e.key === 'ArrowLeft') renderSlide(currentIdx - 1);
+                else if (e.key === 'ArrowRight') renderSlide(currentIdx + 1);
+            });
+
+            let touchStartX = 0;
+            lightbox.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            lightbox.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 45) {
+                    renderSlide(diff > 0 ? currentIdx - 1 : currentIdx + 1);
+                }
+            }, { passive: true });
+        }
+
+        window.openBookingModal = openBookingModal;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTripCatalogFilter();
+            renderStaticSections();
+            initBookingModalHandlers();
+            initFormsAndNavigation();
+            initGalleryLightbox();
+        });
+    </script>
+</body>
+
+</html>

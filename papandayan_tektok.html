@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulir Pendaftaran Open Trip Tektok Gunung Papandayan 2.665 MDPL | Dark Phoenix Adventure</title>
+    <meta name="description"
+        content="Formulir pendaftaran resmi Open Trip Tektok Gunung Papandayan 2.665 MDPL via Camp David Garut bersama Dark Phoenix Adventure." />
+    <meta property="og:title" content="Open Trip Gunung Papandayan 2.665 MDPL | Dark Phoenix Adventure" />
+    <meta property="og:description"
+        content="Eksplorasi Kawah Mas, Hutan Mati, Sabana Pondok Saladah, dan Tegal Alun dalam One Day Trip dari Jabodetabek." />
+    <meta property="og:image" content="LOGO DARK PHOENIX.jpeg" />
+    <link rel="icon" type="image/jpeg" href="LOGO DARK PHOENIX.jpeg" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel, Lora, & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Konfigurasi Design Tokens Resmi Dark Phoenix Adventure -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#1E2229',
+                        ember: '#F25C05',
+                        emberHover: '#D94E00',
+                        gold: '#F59E0B',
+                        cream: '#F4F4F0',
+                        cardDark: '#252A34',
+                        inputDark: 'rgba(13, 15, 20, 0.85)',
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        lora: ['Lora', 'serif'],
+                        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #1E2229;
+            color: #F4F4F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: rgba(13, 15, 20, 0.9);
+            border: 1.5px solid rgba(245, 158, 11, 0.6);
+            border-radius: 6px;
+            width: 20px;
+            height: 20px;
+            display: inline-grid;
+            place-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .custom-checkbox:checked {
+            background-color: #F25C05;
+            border-color: #F25C05;
+        }
+
+        .custom-checkbox:checked::before {
+            content: "";
+            width: 11px;
+            height: 11px;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+            background-color: #F4F4F0;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.85) sepia(0.45) saturate(3) hue-rotate(350deg);
+            cursor: pointer;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen antialiased selection:bg-ember selection:text-cream overflow-x-hidden">
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastBox"
+        class="fixed top-5 right-5 z-50 max-w-sm transform transition-all duration-300 translate-x-[120%] opacity-0 pointer-events-none">
+        <div id="toastContent"
+            class="flex items-start gap-3 px-4 py-3.5 rounded-xl border border-gold/70 bg-[#14171D]/95 shadow-2xl backdrop-blur-md">
+            <div id="toastIcon" class="mt-0.5 text-gold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <div class="flex-1">
+                <h4 id="toastTitle" class="text-sm font-semibold text-cream">Pemberitahuan</h4>
+                <p id="toastMessage" class="text-xs text-cream/85 mt-0.5 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BAR NAVIGASI KEMBALI KE BERANDA -->
+    <div class="border-b border-gold/25 bg-[#14171D]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between text-xs">
+            <a href="index.html"
+                class="inline-flex items-center gap-1.5 text-gold hover:text-cream font-semibold transition">
+                <span>← Kembali ke Beranda Dark Phoenix Adventure</span>
+            </a>
+            <span class="text-cream/60 hidden sm:inline">Form Open Trip Gunung Papandayan (2.665 MDPL)</span>
+        </div>
+    </div>
+
+    <!-- HERO & RINGKASAN TRIP -->
+    <header
+        class="relative w-full overflow-hidden border-b border-gold/35 bg-gradient-to-b from-[#13161C] via-[#1E2229] to-[#1E2229]">
+        <div class="absolute inset-x-0 bottom-0 z-0 pointer-events-none opacity-45">
+            <svg class="w-full h-56 sm:h-72 object-cover" viewBox="0 0 1440 320" preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="papandayanGlow" cx="50%" cy="65%" r="55%">
+                        <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.45" />
+                        <stop offset="50%" stop-color="#F25C05" stop-opacity="0.18" />
+                        <stop offset="100%" stop-color="#1E2229" stop-opacity="0" />
+                    </radialGradient>
+                </defs>
+                <rect width="1440" height="320" fill="url(#papandayanGlow)" />
+                <path
+                    d="M0,250 L210,185 L430,225 L620,145 L720,175 L840,130 L1060,205 L1280,170 L1440,220 L1440,320 L0,320 Z"
+                    fill="#14171D" />
+                <path d="M0,285 L290,235 L540,265 L750,210 L990,255 L1240,225 L1440,260 L1440,320 L0,320 Z"
+                    fill="#1E2229" />
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-9 pb-10 sm:pt-12 sm:pb-12">
+            <div class="flex flex-col items-center text-center">
+
+                <!-- BADGE EMBLEM LOGO DARK PHOENIX Adventure (TANPA PINGGIRAN PUTIH) -->
+                <div class="mb-4 flex flex-col items-center">
+                    <div
+                        class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-[3px] border-gold bg-[#14171D] mx-auto drop-shadow-[0_8px_22px_rgba(242,92,5,0.35)]">
+                        <img id="ppdHeroLogoImg" src="LOGO DARK PHOENIX.jpeg" alt="Badge Emblem Dark Phoenix Adventure"
+                            class="w-full h-full object-cover scale-[1.42]"
+                            onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='phoenix.jpeg';}else{this.onerror=null;this.src='https://placehold.co/200x200/14171D/F59E0B?text=DPO';}" />
+                    </div>
+                </div>
+
+                <div
+                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ember/15 border border-ember text-ember text-xs font-bold tracking-wider uppercase mb-2.5">
+                    <span class="w-2 h-2 rounded-full bg-ember animate-pulse"></span>
+                    DARK PHOENIX Adventure • @darkphoenix.adventure
+                </div>
+
+                <h1
+                    class="font-cinzel text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-wide text-cream leading-tight">
+                    OPEN TRIP TEKTOK GUNUNG PAPANDAYAN
+                </h1>
+
+                <p class="font-cinzel text-xs sm:text-base md:text-lg font-bold text-gold tracking-[0.16em] mt-2">
+                    2.665 MDPL • ONE DAY TRIP • VIA CAMP DAVID
+                </p>
+
+                <p class="font-lora italic text-base sm:text-xl text-cream/90 mt-3 max-w-2xl">
+                    “Menembus Gelapnya Jalur Malam Menuju Cahaya Puncak”
+                </p>
+
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-cardDark border border-gold/45 text-xs sm:text-sm font-medium text-cream flex items-center gap-1.5">
+                        <span class="text-ember">◆</span> Kawah Papandayan
+                    </span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-cardDark border border-gold/45 text-xs sm:text-sm font-medium text-cream flex items-center gap-1.5">
+                        <span class="text-ember">◆</span> Hutan Mati
+                    </span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-cardDark border border-gold/45 text-xs sm:text-sm font-medium text-cream flex items-center gap-1.5">
+                        <span class="text-ember">◆</span> Sabana Pondok Saladah
+                    </span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-cardDark border border-gold/45 text-xs sm:text-sm font-medium text-cream flex items-center gap-1.5">
+                        <span class="text-ember">◆</span> Padang Edelweiss Tegal Alun
+                    </span>
+                </div>
+
+                <div class="mt-4">
+                    <button type="button" id="openMayarConfigBtn"
+                        class="hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#14171D]/90 hover:bg-gold/15 border border-gold/45 text-xs font-semibold text-gold transition shadow">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span>Pengaturan Link Mayar.id</span>
+                        <span id="mayarConfigStatusBadge"
+                            class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">3/3
+                            Aktif</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB RINGKASAN TRIP -->
+            <div
+                class="mt-8 max-w-4xl mx-auto rounded-2xl bg-cardDark border border-gold/45 shadow-xl overflow-hidden backdrop-blur-md">
+                <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-gold/30 bg-[#14171D]" role="tablist">
+                    <button type="button" data-tab="rundown"
+                        class="trip-tab-btn px-3 py-3.5 text-xs sm:text-sm font-bold text-cream bg-ember border-b-2 border-gold transition">
+                        Rundown One Day Trip
+                    </button>
+                    <button type="button" data-tab="fasilitas"
+                        class="trip-tab-btn px-3 py-3.5 text-xs sm:text-sm font-semibold text-cream/75 hover:text-cream hover:bg-white/5 transition">
+                        Fasilitas Include/Exclude
+                    </button>
+                    <button type="button" data-tab="perlengkapan"
+                        class="trip-tab-btn px-3 py-3.5 text-xs sm:text-sm font-semibold text-cream/75 hover:text-cream hover:bg-white/5 transition">
+                        Perlengkapan Wajib
+                    </button>
+                    <button type="button" data-tab="snk"
+                        class="trip-tab-btn px-3 py-3.5 text-xs sm:text-sm font-semibold text-cream/75 hover:text-cream hover:bg-white/5 transition">
+                        Syarat & Ketentuan
+                    </button>
+                </div>
+
+                <div id="tab-rundown" class="trip-tab-panel p-5 sm:p-6 animate-fade-in">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="font-cinzel text-sm sm:text-base font-bold text-gold">Rundown Perjalanan One Day Trip
+                            (Via Camp David)</h2>
+                        <span
+                            class="text-[11px] px-2.5 py-0.5 rounded-full bg-ember/20 text-ember font-semibold">Estimasi
+                            Waktu WIB</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5 text-xs sm:text-sm text-cream/90">
+                        <div class="flex gap-2.5">
+                            <span class="font-mono font-bold text-gold shrink-0">22.00–23.30</span>
+                            <span>Kumpul Meeting Point (Tangerang, Jakarta, Bekasi) menuju Garut</span>
+                        </div>
+                        <div class="flex gap-2.5">
+                            <span class="font-mono font-bold text-gold shrink-0">03.30–04.30</span>
+                            <span>Tiba di Basecamp Camp David, Sarapan & Briefing Tim</span>
+                        </div>
+                        <div class="flex gap-2.5">
+                            <span class="font-mono font-bold text-gold shrink-0">04.45–06.15</span>
+                            <span>Trekking Kawah Baru & Kawah Emas Menyambut Golden Sunrise</span>
+                        </div>
+                        <div class="flex gap-2.5">
+                            <span class="font-mono font-bold text-gold shrink-0">06.30–08.30</span>
+                            <span>Eksplorasi Hutan Mati & Sabana Pondok Saladah</span>
+                        </div>
+                        <div class="flex gap-2.5">
+                            <span class="font-mono font-bold text-gold shrink-0">08.30–10.30</span>
+                            <span>Menuju Padang Edelweiss Tegal Alun (2.665 MDPL) & Foto Bersama</span>
+                        </div>
+                        <div class="flex gap-2.5">
+                            <span class="font-mono font-bold text-gold shrink-0">10.30–12.30</span>
+                            <span>Perjalanan Turun kembali ke Basecamp Camp David</span>
+                        </div>
+                        <div class="flex gap-2.5">
+                            <span class="font-mono font-bold text-gold shrink-0">13.00–14.30</span>
+                            <span>Istirahat, Makan Siang & Bersih-bersih di Basecamp</span>
+                        </div>
+                        <div class="flex gap-2.5">
+                            <span class="font-mono font-bold text-gold shrink-0">15.00–20.30</span>
+                            <span>Perjalanan Pulang menuju Meeting Point Awal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-fasilitas" class="trip-tab-panel hidden p-5 sm:p-6 animate-fade-in">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+                        <div>
+                            <h3 class="font-cinzel font-bold text-gold mb-2.5">✓ Fasilitas Include</h3>
+                            <ul class="space-y-1.5 text-cream/90">
+                                <li>• Transportasi PP AC (Khusus Meeting Point Tangerang, Jakarta, Bekasi)</li>
+                                <li>• Tiket Masuk Resmi TWA Gunung Papandayan & Asuransi</li>
+                                <li>• Logistik Makan 1x + Air Mineral & Kopi/Teh Hangat</li>
+                                <li>• Guide Berpengalaman, P3K Standar & Dokumentasi Trip</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-cinzel font-bold text-ember mb-2.5">✕ Belum Termasuk (Exclude)</h3>
+                            <ul class="space-y-1.5 text-cream/85">
+                                <li>• Perlengkapan Pendakian Pribadi (Daypack, Jaket, Sepatu, Headlamp)</li>
+                                <li>• Makan/Jajan di Luar Paket & Obat-obatan Pribadi</li>
+                                <li>• Pengeluaran Pribadi & Ojek Gunung (Opsional di lokasi)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-perlengkapan" class="trip-tab-panel hidden p-5 sm:p-6 animate-fade-in">
+                    <h3 class="font-cinzel font-bold text-gold text-sm sm:text-base mb-2.5">Daftar Perlengkapan Wajib
+                        Peserta Tektok</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-cream/90">
+                        <div class="p-2.5 rounded-xl bg-inputDark border border-gold/25">🎒 Daypack 15–25L & Rain Cover
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-inputDark border border-gold/25">🧥 Jaket Gunung Windproof,
+                            Sarung Tangan & Kupluk</div>
+                        <div class="p-2.5 rounded-xl bg-inputDark border border-gold/25">🥾 Sepatu / Sandal Gunung
+                            Anti-Selip & Trekking Pole</div>
+                        <div class="p-2.5 rounded-xl bg-inputDark border border-gold/25">🔦 Headlamp / Senter (Wajib
+                            untuk Trekking Subuh)</div>
+                        <div class="p-2.5 rounded-xl bg-inputDark border border-gold/25">☔ Jas Hujan / Ponco, Obat
+                            Pribadi, Camilan & Botol Minum</div>
+                        <div class="p-2.5 rounded-xl bg-inputDark border border-gold/40 text-gold">🪪 Kartu Identitas
+                            Asli (KTP / Kartu Pelajar / KTM / SIM)</div>
+                    </div>
+                </div>
+
+                <div id="tab-snk" class="trip-tab-panel hidden p-5 sm:p-6 animate-fade-in">
+                    <h3 class="font-cinzel font-bold text-gold text-sm sm:text-base mb-2.5">Syarat & Ketentuan Booking
+                    </h3>
+                    <ul
+                        class="space-y-2 text-xs sm:text-sm text-cream/90 list-decimal list-inside marker:text-ember marker:font-bold">
+                        <li>Booking seat dilakukan dengan pembayaran <strong class="text-gold">DP Rp200.000 /
+                                pax</strong>.</li>
+                        <li>Pelunasan biaya trip maksimal <strong class="text-gold">H-3</strong> sebelum tanggal
+                            keberangkatan.</li>
+                        <li>DP hangus apabila pembatalan dilakukan sepihak oleh peserta (dapat digantikan oleh peserta
+                            lain maksimal H-2).</li>
+                        <li>Peserta wajib membawa <strong class="text-gold">identitas resmi asli</strong> (<strong
+                                class="text-cream">KTP, Kartu Pelajar, Kartu Tanda Mahasiswa / KTM, atau
+                                SIM/Paspor</strong>) untuk verifikasi & registrasi tiket masuk TWA Gunung Papandayan.
+                        </li>
+                        <li>Peserta wajib dalam kondisi sehat jasmani & rohani serta mematuhi seluruh arahan Guide di
+                            jalur pendakian.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FORMULIR PENDAFTARAN DINAMIS + KALKULATOR BIAYA REAL-TIME -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <form id="papandayanForm" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- KOLOM KIRI -->
+            <div class="lg:col-span-7 space-y-7">
+
+                <!-- BAGIAN 1: PILIHAN PAKET, TITIK KUMPUL, JADWAL & JUMLAH PESERTA -->
+                <section class="rounded-2xl bg-cardDark border border-gold/45 p-5 sm:p-7 shadow-xl">
+                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-gold/25">
+                        <span
+                            class="w-8 h-8 rounded-lg bg-ember text-cream font-cinzel font-bold flex items-center justify-center text-sm shadow">1</span>
+                        <div>
+                            <h2 class="font-cinzel text-lg sm:text-xl font-bold text-cream">Paket, Jadwal & Kuota
+                                Peserta</h2>
+                            <p class="text-xs text-cream/65">Pilih paket perjalanan, titik keberangkatan, dan jumlah
+                                peserta rombonganmu</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold mb-2.5">
+                            Pilih Paket Perjalanan <span class="text-ember">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="packageGrid">
+                            <label
+                                class="pkg-card relative flex flex-col justify-between p-4 rounded-xl bg-inputDark border-2 border-ember cursor-pointer transition shadow-md">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span
+                                            class="inline-block px-2 py-0.5 rounded bg-ember/20 text-ember text-[10px] font-bold uppercase mb-1">Paket
+                                            A • Full Transport PP</span>
+                                        <h3 class="font-bold text-sm sm:text-base text-cream">MP Jabodetabek</h3>
+                                        <p class="text-xs text-cream/70 mt-0.5">Tangerang, Jakarta, atau Bekasi</p>
+                                    </div>
+                                    <input type="radio" name="paketTrip" value="jabodetabek" data-price="425000" checked
+                                        class="accent-[#F25C05] w-4 h-4 mt-1" />
+                                </div>
+                                <div class="mt-3 pt-2 border-t border-gold/20 flex items-baseline justify-between">
+                                    <span class="text-base sm:text-lg font-extrabold text-gold">Rp425.000</span>
+                                    <span class="text-xs text-cream/60">/ pax</span>
+                                </div>
+                            </label>
+
+                            <label
+                                class="pkg-card relative flex flex-col justify-between p-4 rounded-xl bg-inputDark border border-gold/35 hover:border-gold/70 cursor-pointer transition">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span
+                                            class="inline-block px-2 py-0.5 rounded bg-gold/20 text-gold text-[10px] font-bold uppercase mb-1">Paket
+                                            B • Non-Transport</span>
+                                        <h3 class="font-bold text-sm sm:text-base text-cream">Basecamp Camp David</h3>
+                                        <p class="text-xs text-cream/70 mt-0.5">Cisurupan, Garut • 03.30 WIB</p>
+                                    </div>
+                                    <input type="radio" name="paketTrip" value="camp_david" data-price="245000"
+                                        class="accent-[#F25C05] w-4 h-4 mt-1" />
+                                </div>
+                                <div class="mt-3 pt-2 border-t border-gold/20 flex items-baseline justify-between">
+                                    <span class="text-base sm:text-lg font-extrabold text-gold">Rp245.000</span>
+                                    <span class="text-xs text-cream/60">/ pax</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="jabodetabekBoardingWrapper" class="mb-5">
+                        <label for="titikJemput"
+                            class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1.5">
+                            Pilih Titik Keberangkatan (Jabodetabek) <span class="text-ember">*</span>
+                        </label>
+                        <select id="titikJemput" name="titikJemput"
+                            class="w-full px-4 py-3 rounded-xl bg-inputDark border border-gold/35 text-cream text-sm focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember transition">
+                            <option value="Tangerang (TangCity / Alam Sutera • 22.00 WIB)" data-short="MP Tangerang"
+                                class="bg-[#14171D]">Tangerang (TangCity / Alam Sutera • 22.00 WIB)</option>
+                            <option value="Jakarta (Cawang / UKI • 22.45 WIB)" data-short="MP Jakarta"
+                                class="bg-[#14171D]">Jakarta (Cawang / UKI • 22.45 WIB)</option>
+                            <option value="Bekasi (Bekasi Barat / Jatibening • 23.30 WIB)" data-short="MP Bekasi"
+                                class="bg-[#14171D]">Bekasi (Bekasi Barat / Jatibening • 23.30 WIB)</option>
+                        </select>
+                    </div>
+
+                    <div id="campDavidBoardingInfo"
+                        class="hidden mb-5 p-3.5 rounded-xl bg-gold/10 border border-gold/35 text-xs text-cream/90">
+                        📍 <strong class="text-gold">Titik Kumpul Terpilih:</strong> Basecamp Camp David, TWA Gunung
+                        Papandayan (Cisurupan, Garut) — Tiba pukul <strong>03.30 WIB</strong> untuk sarapan, briefing &
+                        registrasi tiket.
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="tanggalKeberangkatan"
+                                class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1.5">
+                                Tanggal Keberangkatan <span class="text-ember">*</span>
+                            </label>
+                            <input type="date" id="tanggalKeberangkatan" name="tanggalKeberangkatan" required
+                                class="w-full px-4 py-3 rounded-xl bg-inputDark border border-gold/35 text-cream text-sm focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember transition" />
+                            <p class="error-msg text-xs text-ember mt-1 hidden">Tanggal keberangkatan wajib dipilih.</p>
+                        </div>
+
+                        <div>
+                            <label for="jumlahPeserta"
+                                class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1.5">
+                                Jumlah Peserta (1 – 15 Orang) <span class="text-ember">*</span>
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="minusPaxBtn" aria-label="Kurangi peserta"
+                                    class="w-11 h-11 rounded-xl bg-inputDark hover:bg-gold/15 border border-gold/45 text-cream font-bold text-lg flex items-center justify-center transition">−</button>
+                                <input type="number" id="jumlahPeserta" name="jumlahPeserta" min="1" max="15" value="1"
+                                    required
+                                    class="w-full text-center px-3 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream font-bold text-base focus:outline-none focus:border-ember transition" />
+                                <button type="button" id="plusPaxBtn" aria-label="Tambah peserta"
+                                    class="w-11 h-11 rounded-xl bg-inputDark hover:bg-gold/15 border border-gold/45 text-cream font-bold text-lg flex items-center justify-center transition">+</button>
+                            </div>
+                            <p class="text-[11px] text-cream/60 mt-1">Otomatis menghasilkan form data untuk setiap
+                                peserta.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BAGIAN 2: FORM DATA PESERTA DINAMIS -->
+                <section class="rounded-2xl bg-cardDark border border-gold/45 p-5 sm:p-7 shadow-xl">
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-gold/25">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="w-8 h-8 rounded-lg bg-ember text-cream font-cinzel font-bold flex items-center justify-center text-sm shadow">2</span>
+                            <div>
+                                <h2 class="font-cinzel text-lg sm:text-xl font-bold text-cream">Data Peserta Pendakian
+                                </h2>
+                                <p class="text-xs text-cream/65">Mendukung KTP, Kartu Pelajar, Kartu Tanda Mahasiswa
+                                    (KTM), atau Paspor / SIM</p>
+                            </div>
+                        </div>
+                        <span id="participantCountBadge"
+                            class="self-start sm:self-center px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-bold">
+                            1 Peserta
+                        </span>
+                    </div>
+
+                    <div id="participantsContainer" class="space-y-6"></div>
+                </section>
+
+                <!-- BAGIAN 3: OPSI PEMBAYARAN, CATATAN KESEHATAN & PERSETUJUAN S&K -->
+                <section class="rounded-2xl bg-cardDark border border-gold/45 p-5 sm:p-7 shadow-xl">
+                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-gold/25">
+                        <span
+                            class="w-8 h-8 rounded-lg bg-ember text-cream font-cinzel font-bold flex items-center justify-center text-sm shadow">3</span>
+                        <div>
+                            <h2 class="font-cinzel text-lg sm:text-xl font-bold text-cream">Opsi Pembayaran & Konfirmasi
+                            </h2>
+                            <p class="text-xs text-cream/65">Pilih skema pembayaran awal dan konfirmasi kesiapan
+                                pendakian</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold mb-2.5">
+                            Opsi Pembayaran <span class="text-ember">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <label
+                                class="pay-option-card flex items-start gap-3 p-4 rounded-xl bg-inputDark border-2 border-ember cursor-pointer transition">
+                                <input type="radio" name="opsiPembayaran" value="dp" checked
+                                    class="accent-[#F25C05] w-4 h-4 mt-1" />
+                                <div>
+                                    <span class="block text-sm font-bold text-cream">DP Awal (Kunci Seat)</span>
+                                    <span class="block text-xs text-gold font-semibold mt-0.5">Rp200.000 × jumlah
+                                        peserta</span>
+                                    <span class="block text-[11px] text-cream/65 mt-1">Sisa dilunasi maksimal H-3
+                                        keberangkatan</span>
+                                </div>
+                            </label>
+
+                            <label
+                                class="pay-option-card flex items-start gap-3 p-4 rounded-xl bg-inputDark border border-gold/35 hover:border-gold/70 cursor-pointer transition">
+                                <input type="radio" name="opsiPembayaran" value="lunas"
+                                    class="accent-[#F25C05] w-4 h-4 mt-1" />
+                                <div>
+                                    <span class="block text-sm font-bold text-cream">Pelunasan Penuh (Full
+                                        Payment)</span>
+                                    <span class="block text-xs text-emerald-400 font-semibold mt-0.5">100% Total Biaya
+                                        Paket</span>
+                                    <span class="block text-[11px] text-cream/65 mt-1">Langsung lunas tanpa sisa tagihan
+                                        H-3</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label for="catatanKhusus"
+                            class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1.5">
+                            Catatan Khusus / Riwayat Kesehatan <span
+                                class="text-cream/50 font-normal normal-case">(Opsional)</span>
+                        </label>
+                        <textarea id="catatanKhusus" name="catatanKhusus" rows="2"
+                            placeholder="Contoh: Peserta 2 memiliki riwayat maag ringan / Request titik jemput di depan lobi TangCity Mall"
+                            class="w-full px-4 py-3 rounded-xl bg-inputDark border border-gold/35 text-cream placeholder-cream/35 text-sm focus:outline-none focus:border-ember focus:ring-1 focus:ring-ember transition"></textarea>
+                    </div>
+
+                    <div>
+                        <label
+                            class="flex items-start gap-3 p-4 rounded-xl bg-ember/10 border border-ember/50 cursor-pointer">
+                            <input type="checkbox" id="agreeSnk" name="agreeSnk" required
+                                class="custom-checkbox mt-0.5" />
+                            <span class="text-xs sm:text-sm text-cream leading-relaxed">
+                                Saya menyatakan seluruh peserta dalam kondisi sehat jasmani & rohani, siap membawa
+                                perlengkapan wajib tektok serta kartu identitas resmi asli (<strong>KTP / Kartu Pelajar
+                                    / KTM / SIM</strong>), dan <strong>menyetujui Syarat & Ketentuan pendakian</strong>
+                                bersama <strong>Dark Phoenix Adventure</strong>. <span class="text-ember">*</span>
+                            </span>
+                        </label>
+                        <p id="snkError" class="text-xs text-ember mt-1.5 hidden">Anda wajib menyetujui Syarat &
+                            Ketentuan pendakian sebelum mengirim pendaftaran.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- KOLOM KANAN: KALKULATOR BIAYA REAL-TIME -->
+            <aside class="lg:col-span-5 lg:sticky lg:top-6 space-y-5">
+                <div class="rounded-2xl bg-cardDark border-2 border-gold/75 p-5 sm:p-6 shadow-2xl backdrop-blur-md">
+                    <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-gold/30">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-ember">Ringkasan Biaya
+                                Real-Time</span>
+                            <h2 class="font-cinzel text-lg sm:text-xl font-bold text-cream mt-0.5">Estimasi Booking Trip
+                            </h2>
+                        </div>
+                        <span
+                            class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/40 text-gold text-xs font-bold">
+                            2.665 MDPL
+                        </span>
+                    </div>
+
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-cream/70">Paket & Meeting Point</span>
+                            <span id="sumPaket" class="font-semibold text-cream text-right">MP Tangerang (Include
+                                Transport PP)</span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-cream/70">Tanggal Keberangkatan</span>
+                            <span id="sumTanggal" class="font-semibold text-cream">Belum dipilih</span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-cream/70">Harga per Pax</span>
+                            <span id="sumHargaPax" class="font-semibold text-gold">Rp425.000</span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-cream/70">Jumlah Peserta</span>
+                            <span id="sumJumlahPax" class="font-semibold text-cream">1 Orang</span>
+                        </div>
+
+                        <div class="pt-3 border-t border-gold/25 flex items-center justify-between">
+                            <span class="font-bold text-cream">Total Biaya Paket</span>
+                            <span id="sumTotalBiaya"
+                                class="font-cinzel text-lg sm:text-xl font-extrabold text-gold">Rp425.000</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-[#12151B] border border-ember/60 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span id="sumPayNowLabel"
+                                    class="text-xs font-bold uppercase tracking-wider text-ember">DP Dibayar
+                                    Sekarang</span>
+                                <span id="sumPayNowAmount"
+                                    class="text-base sm:text-lg font-extrabold text-cream">Rp200.000</span>
+                            </div>
+                            <div
+                                class="flex items-center justify-between text-xs text-cream/75 pt-1.5 border-t border-gold/15">
+                                <span>Sisa Pelunasan (Maks. H-3)</span>
+                                <span id="sumSisaPelunasan" class="font-semibold text-gold">Rp225.000</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-inputDark border border-gold/30">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-semibold text-cream/80">Gateway Checkout Instan:</span>
+                                <span class="text-[11px] font-bold text-gold">Mayar.id Verified</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                                <span
+                                    class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">QRIS
+                                    Instan</span>
+                                <span class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/40 text-sky-300">VA
+                                    BCA / Mandiri / BRI / BNI</span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300">GoPay
+                                    / OVO / DANA / ShopeePay</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="mt-6 w-full px-6 py-4 rounded-xl bg-ember hover:bg-emberHover text-cream font-cinzel font-bold text-sm sm:text-base tracking-wider uppercase shadow-[0_8px_25px_rgba(242,92,5,0.45)] hover:shadow-[0_10px_30px_rgba(242,92,5,0.65)] transition transform active:scale-[0.99] flex items-center justify-center gap-2.5">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                        </svg>
+                        <span>Bayar Sekarang via Mayar.id</span>
+                    </button>
+
+                    <p class="text-[11px] text-center text-cream/65 mt-3 leading-relaxed">
+                        Pembayaran otomatis terverifikasi via <strong class="text-gold">Mayar.id</strong> • Bukti &
+                        detail booking juga siap diteruskan ke WhatsApp Admin (<strong
+                            class="text-cream">0895-0615-1793</strong>).
+                    </p>
+                </div>
+            </aside>
+        </form>
+    </main>
+
+    <!-- MODAL PENGATURAN LINK MAYAR.ID -->
+    <div id="mayarConfigModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div
+            class="relative w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl bg-[#14171D] border-2 border-gold shadow-2xl overflow-hidden animate-fade-in">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-gold/30 bg-[#1E2229]">
+                <div>
+                    <span
+                        class="inline-block px-2 py-0.5 rounded bg-gold/20 text-gold text-[10px] font-bold uppercase mb-1">
+                        Serverless Payment Link Setup
+                    </span>
+                    <h3 class="font-cinzel text-base sm:text-lg font-bold text-cream">Pengaturan Link Mayar.id
+                        (Papandayan)</h3>
+                </div>
+                <button type="button" id="closeMayarConfigBtn" aria-label="Tutup pengaturan"
+                    class="w-9 h-9 rounded-xl bg-inputDark hover:bg-ember/20 border border-gold/40 text-cream hover:text-ember flex items-center justify-center transition">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
+                <div>
+                    <label for="cfgLinkDp" class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1">
+                        1. Link Mayar DP Awal (Rp200.000 / pax)
+                    </label>
+                    <input type="url" id="cfgLinkDp"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-xs font-mono focus:outline-none focus:border-ember" />
+                </div>
+
+                <div>
+                    <label for="cfgLinkJabodetabek"
+                        class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1">
+                        2. Link Mayar Pelunasan Paket A Jabodetabek (Rp425.000 / pax)
+                    </label>
+                    <input type="url" id="cfgLinkJabodetabek"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-xs font-mono focus:outline-none focus:border-ember" />
+                </div>
+
+                <div>
+                    <label for="cfgLinkCampDavid"
+                        class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1">
+                        3. Link Mayar Pelunasan Paket B Basecamp Camp David (Rp245.000 / pax)
+                    </label>
+                    <input type="url" id="cfgLinkCampDavid"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-inputDark border border-gold/35 text-cream text-xs font-mono focus:outline-none focus:border-ember" />
+                </div>
+            </div>
+
+            <div class="px-5 py-4 border-t border-gold/30 bg-[#1E2229] flex flex-col sm:flex-row gap-3">
+                <button type="button" id="saveMayarConfigBtn"
+                    class="flex-1 px-4 py-3 rounded-xl bg-ember hover:bg-emberHover text-cream font-bold text-xs sm:text-sm transition shadow">
+                    Simpan Konfigurasi Mayar.id
+                </button>
+                <button type="button" id="resetMayarConfigBtn"
+                    class="px-4 py-3 rounded-xl bg-charcoal hover:bg-white/10 border border-gold/50 text-gold font-semibold text-xs sm:text-sm transition">
+                    Reset Default
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI CHECKOUT MAYAR.ID & WHATSAPP ADMIN -->
+    <div id="confirmationModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div
+            class="relative w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-[#14171D] border-2 border-gold shadow-2xl overflow-hidden animate-fade-in">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-gold/30 bg-[#1E2229]">
+                <div>
+                    <span
+                        class="inline-block px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-bold mb-1">
+                        ✓ Data Valid • Siap Checkout Mayar.id
+                    </span>
+                    <h3 class="font-cinzel text-lg sm:text-xl font-bold text-cream">Checkout Pembayaran Gunung
+                        Papandayan</h3>
+                </div>
+                <button type="button" id="closeModalBtn" aria-label="Tutup modal"
+                    class="w-9 h-9 rounded-xl bg-inputDark hover:bg-ember/20 border border-gold/40 text-cream hover:text-ember flex items-center justify-center transition">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-[#1E2229] border border-gold/45">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-cream/60">Kode Referensi Booking</p>
+                        <p id="modalBookingCode" class="font-mono text-base sm:text-lg font-extrabold text-gold">
+                            DPO-PPD-0000</p>
+                        <p id="modalSkemaLabel" class="text-xs text-cream/80 mt-0.5">DP Awal • 1 Peserta</p>
+                    </div>
+                    <div class="sm:text-right">
+                        <p class="text-[11px] uppercase tracking-wider text-cream/60">Total Tagihan Sekarang</p>
+                        <p id="modalTotalTagihan" class="font-cinzel text-lg sm:text-xl font-extrabold text-ember">
+                            Rp200.000</p>
+                        <div class="flex flex-wrap sm:justify-end gap-1 mt-1">
+                            <span
+                                class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">QRIS</span>
+                            <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-bold">Virtual
+                                Account</span>
+                            <span
+                                class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">E-Wallet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-[#0D0F14] border border-gold/30">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] font-semibold text-gold">URL Checkout Mayar.id (Auto-Prefill Data
+                            Peserta):</span>
+                        <span class="text-[10px] text-emerald-400 font-semibold">● Terhubung</span>
+                    </div>
+                    <p id="modalMayarUrlPreview" class="text-[11px] font-mono text-cream/70 break-all line-clamp-2"></p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gold mb-2">
+                        Ringkasan Data Pendaftaran & Simaksi TWA Papandayan:
+                    </label>
+                    <pre id="modalFormattedText"
+                        class="w-full p-4 rounded-xl bg-[#0D0F14] border border-gold/30 text-cream/95 font-jakarta text-xs sm:text-sm whitespace-pre-wrap leading-relaxed max-h-52 overflow-y-auto"></pre>
+                </div>
+
+                <p class="text-xs text-cream/75 leading-relaxed">
+                    Klik <strong>Lanjut Bayar di Mayar.id</strong> untuk menyelesaikan pembayaran via <strong>QRIS,
+                        Virtual Account, atau E-Wallet</strong>. Setelah bayar, kirim konfirmasi ke <strong>WhatsApp
+                        Admin (0895-0615-1793)</strong> untuk penguncian kursi pendakian.
+                </p>
+            </div>
+
+            <div class="px-5 py-4 border-t border-gold/30 bg-[#1E2229] space-y-2.5">
+                <a id="modalMayarPayLink" href="#" target="_blank" rel="noopener noreferrer"
+                    class="w-full px-5 py-3.5 rounded-xl bg-ember hover:bg-emberHover text-cream font-cinzel font-bold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2.5 shadow-[0_6px_20px_rgba(242,92,5,0.45)] transition">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span>Lanjut Bayar di Mayar.id (QRIS / VA / E-Wallet)</span>
+                </a>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a id="modalWhatsappLink" href="https://wa.me/6289506151793" target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full px-4 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/60 text-emerald-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path
+                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+                        </svg>
+                        <span>Kirim ke WhatsApp Admin</span>
+                    </a>
+
+                    <button type="button" id="modalCopyBtn"
+                        class="w-full px-4 py-3 rounded-xl bg-charcoal hover:bg-white/10 border border-gold text-gold font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                        </svg>
+                        <span id="modalCopyLabel">Salin Ringkasan Booking</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gold/25 bg-[#14171D] py-8 px-4 text-center">
+        <p class="font-cinzel text-sm font-bold text-cream tracking-wider">DARK PHOENIX Adventure</p>
+        <p class="font-lora italic text-xs text-gold mt-1">“Menembus Gelapnya Jalur Malam Menuju Cahaya Puncak”</p>
+        <p class="text-xs text-cream/60 mt-3">
+            Instagram: <a href="https://www.instagram.com/darkphoenix_adventure?lqvp=MTFlMHlsd3FsdWk1ZA=="
+                target="_blank" rel="noopener noreferrer"
+                class="text-cream/85 hover:text-ember transition">@darkphoenix.adventure</a>
+            • WhatsApp Admin: <a href="https://wa.me/6289506151793" target="_blank" rel="noopener noreferrer"
+                class="text-cream/85 hover:text-ember transition">0895-0615-1793</a>
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const DEFAULT_MAYAR_CONFIG = {
+                dp: 'https://darkphoenixAdventure.myr.id/pl/link-mayar-dp-papandayan-rp200000-pax',
+                full_jabodetabek: 'https://darkphoenixAdventure.myr.id/pl/link-mayar-pelunasan-papandayan-jabodetabek-rp425000-pax',
+                full_camp_david: 'https://darkphoenixAdventure.myr.id/pl/link-mayar-pelunasan-papandayan-camp-david-rp245000-pax'
+            };
+
+            const STORAGE_KEY_MAYAR = 'dpo_papandayan_mayar_links_v1';
+            let MAYAR_CONFIG = { ...DEFAULT_MAYAR_CONFIG };
+
+            try {
+                const savedCfg = JSON.parse(localStorage.getItem(STORAGE_KEY_MAYAR) || 'null');
+                if (savedCfg && typeof savedCfg === 'object') {
+                    MAYAR_CONFIG = { ...DEFAULT_MAYAR_CONFIG, ...savedCfg };
+                }
+            } catch (err) { }
+
+            const ADMIN_WA = '6289506151793';
+            const DP_PER_PAX = 200000;
+            const MAX_PAX = 15;
+
+            const tabButtons = document.querySelectorAll('.trip-tab-btn');
+            const tabPanels = document.querySelectorAll('.trip-tab-panel');
+
+            const form = document.getElementById('papandayanForm');
+            const paketRadios = document.querySelectorAll('input[name="paketTrip"]');
+            const pkgCards = document.querySelectorAll('.pkg-card');
+            const jabodetabekBoardingWrapper = document.getElementById('jabodetabekBoardingWrapper');
+            const campDavidBoardingInfo = document.getElementById('campDavidBoardingInfo');
+            const titikJemputSelect = document.getElementById('titikJemput');
+            const tanggalInput = document.getElementById('tanggalKeberangkatan');
+            const jumlahPesertaInput = document.getElementById('jumlahPeserta');
+            const minusPaxBtn = document.getElementById('minusPaxBtn');
+            const plusPaxBtn = document.getElementById('plusPaxBtn');
+            const participantCountBadge = document.getElementById('participantCountBadge');
+            const participantsContainer = document.getElementById('participantsContainer');
+            const payOptionRadios = document.querySelectorAll('input[name="opsiPembayaran"]');
+            const payOptionCards = document.querySelectorAll('.pay-option-card');
+
+            const mayarConfigModal = document.getElementById('mayarConfigModal');
+            const openMayarConfigBtn = document.getElementById('openMayarConfigBtn');
+            const closeMayarConfigBtn = document.getElementById('closeMayarConfigBtn');
+            const saveMayarConfigBtn = document.getElementById('saveMayarConfigBtn');
+            const resetMayarConfigBtn = document.getElementById('resetMayarConfigBtn');
+            const mayarConfigStatusBadge = document.getElementById('mayarConfigStatusBadge');
+
+            const confirmationModal = document.getElementById('confirmationModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const modalBookingCode = document.getElementById('modalBookingCode');
+            const modalSkemaLabel = document.getElementById('modalSkemaLabel');
+            const modalTotalTagihan = document.getElementById('modalTotalTagihan');
+            const modalMayarUrlPreview = document.getElementById('modalMayarUrlPreview');
+            const modalMayarPayLink = document.getElementById('modalMayarPayLink');
+            const modalFormattedText = document.getElementById('modalFormattedText');
+            const modalWhatsappLink = document.getElementById('modalWhatsappLink');
+            const modalCopyBtn = document.getElementById('modalCopyBtn');
+            const modalCopyLabel = document.getElementById('modalCopyLabel');
+
+            let latestWaText = '';
+
+            function getTodayLocalStr() {
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const d = String(now.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            }
+            tanggalInput.setAttribute('min', getTodayLocalStr());
+
+            const formatRupiah = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+
+            function formatDateIndo(dateStr) {
+                if (!dateStr) return 'Belum dipilih';
+                const d = new Date(dateStr + 'T00:00:00');
+                if (isNaN(d.getTime())) return dateStr;
+                return d.toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+
+            let toastTimer;
+            function showToast(title, message, isError = false) {
+                const toastBox = document.getElementById('toastBox');
+                const toastTitle = document.getElementById('toastTitle');
+                const toastMessage = document.getElementById('toastMessage');
+                const toastContent = document.getElementById('toastContent');
+                const toastIcon = document.getElementById('toastIcon');
+
+                toastTitle.textContent = title;
+                toastMessage.textContent = message;
+                toastContent.classList.toggle('border-ember', isError);
+                toastContent.classList.toggle('border-gold/70', !isError);
+                toastIcon.className = isError ? 'mt-0.5 text-ember' : 'mt-0.5 text-gold';
+
+                toastBox.classList.remove('translate-x-[120%]', 'opacity-0');
+                toastBox.classList.add('translate-x-0', 'opacity-100');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastBox.classList.remove('translate-x-0', 'opacity-100');
+                    toastBox.classList.add('translate-x-[120%]', 'opacity-0');
+                }, 4200);
+            }
+
+            function syncMayarConfigUI() {
+                document.getElementById('cfgLinkDp').value = MAYAR_CONFIG.dp;
+                document.getElementById('cfgLinkJabodetabek').value = MAYAR_CONFIG.full_jabodetabek;
+                document.getElementById('cfgLinkCampDavid').value = MAYAR_CONFIG.full_camp_david;
+
+                const activeCount = Object.values(MAYAR_CONFIG).filter(Boolean).length;
+                mayarConfigStatusBadge.textContent = `${activeCount}/3 Aktif`;
+            }
+            syncMayarConfigUI();
+
+            if (new URLSearchParams(window.location.search).get('admin') === '1') {
+                openMayarConfigBtn.classList.remove('hidden');
+            }
+            openMayarConfigBtn.addEventListener('click', () => {
+                syncMayarConfigUI();
+                mayarConfigModal.classList.remove('hidden');
+                mayarConfigModal.classList.add('flex');
+            });
+
+            const closeMayarModal = () => {
+                mayarConfigModal.classList.add('hidden');
+                mayarConfigModal.classList.remove('flex');
+            };
+            closeMayarConfigBtn.addEventListener('click', closeMayarModal);
+            mayarConfigModal.addEventListener('click', (e) => {
+                if (e.target === mayarConfigModal) closeMayarModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!mayarConfigModal.classList.contains('hidden')) closeMayarModal();
+                    if (!confirmationModal.classList.contains('hidden')) {
+                        confirmationModal.classList.add('hidden');
+                        confirmationModal.classList.remove('flex');
+                    }
+                }
+            });
+
+            saveMayarConfigBtn.addEventListener('click', () => {
+                MAYAR_CONFIG = {
+                    dp: document.getElementById('cfgLinkDp').value.trim() || DEFAULT_MAYAR_CONFIG.dp,
+                    full_jabodetabek: document.getElementById('cfgLinkJabodetabek').value.trim() || DEFAULT_MAYAR_CONFIG.full_jabodetabek,
+                    full_camp_david: document.getElementById('cfgLinkCampDavid').value.trim() || DEFAULT_MAYAR_CONFIG.full_camp_david
+                };
+                try {
+                    localStorage.setItem(STORAGE_KEY_MAYAR, JSON.stringify(MAYAR_CONFIG));
+                } catch (err) { }
+                syncMayarConfigUI();
+                mayarConfigModal.classList.add('hidden');
+                mayarConfigModal.classList.remove('flex');
+                showToast('Konfigurasi Disimpan', 'Link pembayaran Mayar.id Gunung Papandayan berhasil diperbarui.');
+            });
+
+            resetMayarConfigBtn.addEventListener('click', () => {
+                MAYAR_CONFIG = { ...DEFAULT_MAYAR_CONFIG };
+                try {
+                    localStorage.removeItem(STORAGE_KEY_MAYAR);
+                } catch (err) { }
+                syncMayarConfigUI();
+                showToast('Konfigurasi Direset', 'Link Mayar.id dikembalikan ke link resmi bawaan.');
+            });
+
+            // Tab Navigation
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.tab;
+                    tabButtons.forEach(b => {
+                        b.classList.remove('bg-ember', 'border-b-2', 'border-gold', 'text-cream', 'font-bold');
+                        b.classList.add('text-cream/75', 'font-semibold');
+                    });
+                    btn.classList.add('bg-ember', 'border-b-2', 'border-gold', 'text-cream', 'font-bold');
+                    btn.classList.remove('text-cream/75', 'font-semibold');
+
+                    tabPanels.forEach(panel => {
+                        panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+                    });
+                });
+            });
+
+            const ID_TYPE_CONFIG = {
+                ktp: {
+                    fullLabel: 'KTP (NIK)',
+                    inputLabel: 'Nomor NIK KTP (16 Digit)',
+                    placeholder: 'Contoh: 3671XXXXXXXXXXXX (16 digit)',
+                    inputMode: 'numeric',
+                    maxLength: 16,
+                    minLength: 16,
+                    digitsOnly: true,
+                    errMsg: 'Nomor NIK KTP wajib terdiri dari tepat 16 digit angka.'
+                },
+                pelajar: {
+                    fullLabel: 'Kartu Pelajar',
+                    inputLabel: 'Nomor Kartu Pelajar / NISN',
+                    placeholder: 'Contoh: 0081234567 / No. Kartu Pelajar',
+                    inputMode: 'text',
+                    maxLength: 25,
+                    minLength: 5,
+                    digitsOnly: false,
+                    errMsg: 'Nomor Kartu Pelajar / NISN wajib diisi (minimal 5 karakter).'
+                },
+                ktm: {
+                    fullLabel: 'Kartu Tanda Mahasiswa (KTM)',
+                    inputLabel: 'Nomor Induk Mahasiswa (NIM / KTM)',
+                    placeholder: 'Contoh: 20230801XXX / NIM Kampus',
+                    inputMode: 'text',
+                    maxLength: 25,
+                    minLength: 5,
+                    digitsOnly: false,
+                    errMsg: 'Nomor Induk Mahasiswa (NIM / KTM) wajib diisi (minimal 5 karakter).'
+                },
+                paspor_sim: {
+                    fullLabel: 'Paspor / SIM',
+                    inputLabel: 'Nomor Paspor / SIM',
+                    placeholder: 'Contoh: X1234567 / Nomor SIM Aktif',
+                    inputMode: 'text',
+                    maxLength: 25,
+                    minLength: 6,
+                    digitsOnly: false,
+                    errMsg: 'Nomor Paspor / SIM wajib diisi (minimal 6 karakter).'
+                }
+            };
+
+            const sumPaket = document.getElementById('sumPaket');
+            const sumTanggal = document.getElementById('sumTanggal');
+            const sumHargaPax = document.getElementById('sumHargaPax');
+            const sumJumlahPax = document.getElementById('sumJumlahPax');
+            const sumTotalBiaya = document.getElementById('sumTotalBiaya');
+            const sumPayNowLabel = document.getElementById('sumPayNowLabel');
+            const sumPayNowAmount = document.getElementById('sumPayNowAmount');
+            const sumSisaPelunasan = document.getElementById('sumSisaPelunasan');
+
+            const participantDrafts = {};
+
+            function renderParticipantForms(count) {
+                const savedValues = { ...participantDrafts };
+                const existingBlocks = participantsContainer.querySelectorAll('.participant-block');
+                existingBlocks.forEach((block, idx) => {
+                    const num = idx + 1;
+                    participantDrafts[num] = savedValues[num] = {
+                        nama: block.querySelector(`[name="peserta_nama_${num}"]`)?.value || '',
+                        idType: block.querySelector(`[name="peserta_id_type_${num}"]`)?.value || 'ktp',
+                        idNum: block.querySelector(`[name="peserta_id_num_${num}"]`)?.value || '',
+                        wa: block.querySelector(`[name="peserta_wa_${num}"]`)?.value || '',
+                        email: block.querySelector(`[name="peserta_email_${num}"]`)?.value || '',
+                        darurat: block.querySelector(`[name="peserta_darurat_${num}"]`)?.value || '',
+                        kesehatan: block.querySelector(`[name="peserta_kesehatan_${num}"]`)?.value || '',
+                    };
+                });
+
+                participantsContainer.innerHTML = '';
+                participantCountBadge.textContent = `${count} Peserta`;
+
+                for (let i = 1; i <= count; i++) {
+                    const prev = savedValues[i] || {
+                        nama: '',
+                        idType: 'ktp',
+                        idNum: '',
+                        wa: '',
+                        email: '',
+                        darurat: '',
+                        kesehatan: ''
+                    };
+                    const isLeader = i === 1;
+                    const cfg = ID_TYPE_CONFIG[prev.idType] || ID_TYPE_CONFIG.ktp;
+
+                    const card = document.createElement('div');
+                    card.className = 'participant-block p-4 sm:p-5 rounded-xl bg-inputDark border border-gold/30 space-y-4 animate-fade-in';
+                    card.innerHTML = `
+            <div class="flex items-center justify-between pb-2.5 border-b border-gold/20">
+              <span class="font-cinzel text-sm font-bold text-gold">
+                Peserta #${i} ${isLeader ? '(Koordinator & Penerima E-Receipt Mayar.id)' : ''}
+              </span>
+              <span class="text-[11px] text-cream/55">Identitas Resmi TWA Papandayan</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-cream/85 mb-1">
+                  Nama Lengkap (Sesuai Kartu Identitas) <span class="text-ember">*</span>
+                </label>
+                <input type="text" name="peserta_nama_${i}" value="${prev.nama.replace(/"/g, '&quot;')}" required
+                  placeholder="Contoh: Rizky Ramadhan"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#14171D] border border-gold/30 text-cream placeholder-cream/35 text-sm focus:outline-none focus:border-ember transition" />
+                <p class="field-err text-xs text-ember mt-1 hidden">Nama lengkap peserta #${i} wajib diisi.</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1">
+                  Jenis Kartu Identitas <span class="text-ember">*</span>
+                </label>
+                <select name="peserta_id_type_${i}" data-index="${i}"
+                  class="id-type-select w-full px-3.5 py-2.5 rounded-xl bg-[#14171D] border border-gold/40 text-cream text-sm focus:outline-none focus:border-ember transition">
+                  <option value="ktp" ${prev.idType === 'ktp' ? 'selected' : ''} class="bg-[#14171D]">KTP (NIK)</option>
+                  <option value="pelajar" ${prev.idType === 'pelajar' ? 'selected' : ''} class="bg-[#14171D]">Kartu Pelajar (NISN / No. Kartu Pelajar)</option>
+                  <option value="ktm" ${prev.idType === 'ktm' ? 'selected' : ''} class="bg-[#14171D]">Kartu Tanda Mahasiswa / KTM (NIM)</option>
+                  <option value="paspor_sim" ${prev.idType === 'paspor_sim' ? 'selected' : ''} class="bg-[#14171D]">Paspor / SIM</option>
+                </select>
+              </div>
+
+              <div>
+                <label id="idNumLabel_${i}" class="block text-xs font-semibold uppercase tracking-wider text-cream/85 mb-1">
+                  ${cfg.inputLabel} <span class="text-ember">*</span>
+                </label>
+                <input type="text" id="idNumInput_${i}" name="peserta_id_num_${i}" data-index="${i}"
+                  value="${prev.idNum.replace(/"/g, '&quot;')}"
+                  inputmode="${cfg.inputMode}" maxlength="${cfg.maxLength}" required
+                  placeholder="${cfg.placeholder}"
+                  class="id-num-input w-full px-3.5 py-2.5 rounded-xl bg-[#14171D] border border-gold/30 text-cream placeholder-cream/35 text-sm font-mono focus:outline-none focus:border-ember transition" />
+                <p id="idNumErr_${i}" class="field-err text-xs text-ember mt-1 hidden">${cfg.errMsg}</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-cream/85 mb-1">
+                  No. WhatsApp Aktif <span class="text-ember">*</span>
+                </label>
+                <input type="tel" name="peserta_wa_${i}" value="${prev.wa.replace(/"/g, '&quot;')}" inputmode="tel" required
+                  placeholder="0812XXXXXXXX"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#14171D] border border-gold/30 text-cream placeholder-cream/35 text-sm focus:outline-none focus:border-ember transition" />
+                <p class="field-err text-xs text-ember mt-1 hidden">No. WhatsApp peserta #${i} wajib diisi (minimal 10 digit).</p>
+              </div>
+
+              ${isLeader ? `
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gold mb-1">
+                  Email Aktif (Untuk E-Receipt Mayar.id) <span class="text-ember">*</span>
+                </label>
+                <input type="email" name="peserta_email_1" value="${prev.email.replace(/"/g, '&quot;')}" required
+                  placeholder="emailkamu@gmail.com"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#14171D] border border-gold/40 text-cream placeholder-cream/35 text-sm focus:outline-none focus:border-ember transition" />
+                <p class="field-err text-xs text-ember mt-1 hidden">Alamat email aktif wajib diisi untuk e-receipt Mayar.id.</p>
+              </div>
+              ` : ''}
+
+              <div class="${isLeader ? 'sm:col-span-2' : ''}">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-cream/85 mb-1">
+                  Kontak Darurat & Hubungan <span class="text-ember">*</span>
+                </label>
+                <input type="text" name="peserta_darurat_${i}" value="${prev.darurat.replace(/"/g, '&quot;')}" required
+                  placeholder="Contoh: Ibu Siti (Orang Tua) - 0813XXXXXXXX"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#14171D] border border-gold/30 text-cream placeholder-cream/35 text-sm focus:outline-none focus:border-ember transition" />
+                <p class="field-err text-xs text-ember mt-1 hidden">Kontak darurat & hubungan peserta #${i} wajib diisi.</p>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-cream/75 mb-1">
+                  Catatan Kesehatan / Alergi <span class="text-cream/45 font-normal normal-case">(Opsional)</span>
+                </label>
+                <input type="text" name="peserta_kesehatan_${i}" value="${prev.kesehatan.replace(/"/g, '&quot;')}"
+                  placeholder="Kosongkan jika sehat, atau isi riwayat (misal: Maag ringan / Alergi dingin)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#14171D] border border-gold/25 text-cream placeholder-cream/35 text-sm focus:outline-none focus:border-ember transition" />
+              </div>
+            </div>
+          `;
+                    participantsContainer.appendChild(card);
+                }
+
+                participantsContainer.querySelectorAll('.id-type-select').forEach(selectEl => {
+                    selectEl.addEventListener('change', (e) => {
+                        const idx = e.target.dataset.index;
+                        const chosenType = e.target.value;
+                        const cfg = ID_TYPE_CONFIG[chosenType] || ID_TYPE_CONFIG.ktp;
+
+                        const labelEl = document.getElementById(`idNumLabel_${idx}`);
+                        const inputEl = document.getElementById(`idNumInput_${idx}`);
+                        const errEl = document.getElementById(`idNumErr_${idx}`);
+
+                        labelEl.innerHTML = `${cfg.inputLabel} <span class="text-ember">*</span>`;
+                        inputEl.placeholder = cfg.placeholder;
+                        inputEl.setAttribute('inputmode', cfg.inputMode);
+                        inputEl.setAttribute('maxlength', cfg.maxLength);
+                        inputEl.classList.remove('border-ember');
+                        errEl.textContent = cfg.errMsg;
+                        errEl.classList.add('hidden');
+
+                        if (cfg.digitsOnly) {
+                            inputEl.value = inputEl.value.replace(/\D/g, '').slice(0, cfg.maxLength);
+                        }
+                    });
+                });
+
+                participantsContainer.querySelectorAll('.id-num-input').forEach(inputEl => {
+                    inputEl.addEventListener('input', (e) => {
+                        const idx = e.target.dataset.index;
+                        const selectEl = participantsContainer.querySelector(`[name="peserta_id_type_${idx}"]`);
+                        const cfg = ID_TYPE_CONFIG[selectEl.value] || ID_TYPE_CONFIG.ktp;
+                        if (cfg.digitsOnly) {
+                            e.target.value = e.target.value.replace(/\D/g, '').slice(0, cfg.maxLength);
+                        }
+                    });
+                });
+            }
+
+            function updateRealtimeSummary() {
+                const selectedPaket = document.querySelector('input[name="paketTrip"]:checked');
+                const paketType = selectedPaket.value;
+                const pricePerPax = Number(selectedPaket.dataset.price);
+                const isJabodetabek = paketType === 'jabodetabek';
+
+                let shortLabel = 'MP Camp David Garut';
+                if (isJabodetabek) {
+                    const selectedOption = titikJemputSelect.options[titikJemputSelect.selectedIndex];
+                    shortLabel = selectedOption.dataset.short || 'MP Jabodetabek';
+                    jabodetabekBoardingWrapper.classList.remove('hidden');
+                    campDavidBoardingInfo.classList.add('hidden');
+                } else {
+                    jabodetabekBoardingWrapper.classList.add('hidden');
+                    campDavidBoardingInfo.classList.remove('hidden');
+                }
+
+                let pax = parseInt(jumlahPesertaInput.value, 10);
+                if (isNaN(pax) || pax < 1) pax = 1;
+                if (pax > MAX_PAX) pax = MAX_PAX;
+
+                const payOption = document.querySelector('input[name="opsiPembayaran"]:checked').value;
+                const totalBiaya = pricePerPax * pax;
+                const totalDp = DP_PER_PAX * pax;
+                const payNow = payOption === 'lunas' ? totalBiaya : totalDp;
+                const sisaPelunasan = totalBiaya - payNow;
+
+                pkgCards.forEach(card => {
+                    const radio = card.querySelector('input[type="radio"]');
+                    if (radio.checked) {
+                        card.classList.add('border-2', 'border-ember', 'shadow-md');
+                        card.classList.remove('border', 'border-gold/35');
+                    } else {
+                        card.classList.remove('border-2', 'border-ember', 'shadow-md');
+                        card.classList.add('border', 'border-gold/35');
+                    }
+                });
+
+                payOptionCards.forEach(card => {
+                    const radio = card.querySelector('input[type="radio"]');
+                    if (radio.checked) {
+                        card.classList.add('border-2', 'border-ember');
+                        card.classList.remove('border', 'border-gold/35');
+                    } else {
+                        card.classList.remove('border-2', 'border-ember');
+                        card.classList.add('border', 'border-gold/35');
+                    }
+                });
+
+                sumPaket.textContent = `${shortLabel} (${isJabodetabek ? 'Include Transport PP' : 'Non-Transport'})`;
+                sumTanggal.textContent = formatDateIndo(tanggalInput.value);
+                sumHargaPax.textContent = formatRupiah(pricePerPax);
+                sumJumlahPax.textContent = `${pax} Orang`;
+                sumTotalBiaya.textContent = formatRupiah(totalBiaya);
+
+                if (payOption === 'lunas') {
+                    sumPayNowLabel.textContent = 'Pelunasan Penuh Dibayar Sekarang';
+                    sumPayNowAmount.textContent = formatRupiah(payNow);
+                    sumSisaPelunasan.textContent = 'Rp0 (Lunas)';
+                } else {
+                    sumPayNowLabel.textContent = `DP Awal (${pax} × Rp200.000)`;
+                    sumPayNowAmount.textContent = formatRupiah(payNow);
+                    sumSisaPelunasan.textContent = formatRupiah(sisaPelunasan);
+                }
+            }
+
+            paketRadios.forEach(r => r.addEventListener('change', updateRealtimeSummary));
+            titikJemputSelect.addEventListener('change', updateRealtimeSummary);
+            payOptionRadios.forEach(r => r.addEventListener('change', updateRealtimeSummary));
+            tanggalInput.addEventListener('change', updateRealtimeSummary);
+
+            function handlePaxChange(newVal) {
+                let clamped = parseInt(newVal, 10);
+                if (isNaN(clamped) || clamped < 1) clamped = 1;
+                if (clamped > MAX_PAX) clamped = MAX_PAX;
+                jumlahPesertaInput.value = clamped;
+                renderParticipantForms(clamped);
+                updateRealtimeSummary();
+            }
+
+            minusPaxBtn.addEventListener('click', () => {
+                const cur = parseInt(jumlahPesertaInput.value, 10) || 1;
+                if (cur > 1) handlePaxChange(cur - 1);
+            });
+
+            plusPaxBtn.addEventListener('click', () => {
+                const cur = parseInt(jumlahPesertaInput.value, 10) || 1;
+                if (cur < MAX_PAX) handlePaxChange(cur + 1);
+            });
+
+            jumlahPesertaInput.addEventListener('input', () => {
+                const raw = parseInt(jumlahPesertaInput.value, 10);
+                if (!isNaN(raw)) {
+                    const clamped = Math.min(Math.max(raw, 1), MAX_PAX);
+                    if (raw > MAX_PAX) jumlahPesertaInput.value = MAX_PAX;
+                    renderParticipantForms(clamped);
+                    updateRealtimeSummary();
+                }
+            });
+
+            jumlahPesertaInput.addEventListener('blur', () => {
+                handlePaxChange(jumlahPesertaInput.value);
+            });
+
+            renderParticipantForms(1);
+            updateRealtimeSummary();
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                let isValid = true;
+                let firstErrorEl = null;
+
+                document.querySelectorAll('.error-msg, .field-err').forEach(el => el.classList.add('hidden'));
+                document.getElementById('snkError').classList.add('hidden');
+                document.querySelectorAll('input').forEach(inp => inp.classList.remove('border-ember'));
+
+                const markInvalid = (inputEl, errEl) => {
+                    isValid = false;
+                    inputEl.classList.add('border-ember');
+                    if (errEl) errEl.classList.remove('hidden');
+                    if (!firstErrorEl) firstErrorEl = inputEl;
+                };
+
+                if (!tanggalInput.value || tanggalInput.value < getTodayLocalStr()) {
+                    markInvalid(tanggalInput, tanggalInput.parentElement.querySelector('.error-msg'));
+                }
+
+                const pax = parseInt(jumlahPesertaInput.value, 10) || 1;
+                const participantsData = [];
+                let leaderEmail = '';
+
+                for (let i = 1; i <= pax; i++) {
+                    const namaEl = form.querySelector(`[name="peserta_nama_${i}"]`);
+                    const idTypeEl = form.querySelector(`[name="peserta_id_type_${i}"]`);
+                    const idNumEl = form.querySelector(`[name="peserta_id_num_${i}"]`);
+                    const waEl = form.querySelector(`[name="peserta_wa_${i}"]`);
+                    const daruratEl = form.querySelector(`[name="peserta_darurat_${i}"]`);
+                    const kesehatanEl = form.querySelector(`[name="peserta_kesehatan_${i}"]`);
+
+                    const namaVal = namaEl.value.trim();
+                    const idTypeKey = idTypeEl.value;
+                    const idCfg = ID_TYPE_CONFIG[idTypeKey] || ID_TYPE_CONFIG.ktp;
+                    const idNumVal = idNumEl.value.trim();
+                    const waVal = waEl.value.trim();
+                    const daruratVal = daruratEl.value.trim();
+                    const kesehatanVal = kesehatanEl.value.trim() || 'Sehat / Tidak ada';
+
+                    if (namaVal.length < 2) {
+                        markInvalid(namaEl, namaEl.parentElement.querySelector('.field-err'));
+                    }
+
+                    const isIdValid = idCfg.digitsOnly
+                        ? new RegExp(`^\\d{${idCfg.minLength}}$`).test(idNumVal)
+                        : idNumVal.length >= idCfg.minLength;
+
+                    if (!isIdValid) {
+                        const errEl = document.getElementById(`idNumErr_${i}`);
+                        errEl.textContent = idCfg.errMsg;
+                        markInvalid(idNumEl, errEl);
+                    }
+
+                    if (waVal.replace(/\D/g, '').length < 10) {
+                        markInvalid(waEl, waEl.parentElement.querySelector('.field-err'));
+                    }
+
+                    if (i === 1) {
+                        const emailEl = form.querySelector('[name="peserta_email_1"]');
+                        leaderEmail = emailEl ? emailEl.value.trim() : '';
+                        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(leaderEmail)) {
+                            markInvalid(emailEl, emailEl.parentElement.querySelector('.field-err'));
+                        }
+                    }
+
+                    if (daruratVal.length < 5) {
+                        markInvalid(daruratEl, daruratEl.parentElement.querySelector('.field-err'));
+                    }
+
+                    participantsData.push({
+                        no: i,
+                        nama: namaVal,
+                        idTypeLabel: idCfg.fullLabel,
+                        idNum: idNumVal,
+                        wa: waVal,
+                        darurat: daruratVal,
+                        kesehatan: kesehatanVal
+                    });
+                }
+
+                const agreeSnk = document.getElementById('agreeSnk');
+                if (!agreeSnk.checked) {
+                    isValid = false;
+                    document.getElementById('snkError').classList.remove('hidden');
+                    if (!firstErrorEl) firstErrorEl = agreeSnk;
+                }
+
+                if (!isValid) {
+                    if (firstErrorEl) {
+                        firstErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    showToast('Data Belum Lengkap', 'Harap lengkapi seluruh kolom bertanda merah dan centang persetujuan Syarat & Ketentuan.', true);
+                    return;
+                }
+
+                const bookingCode = `DPO-PPD-${Math.floor(100000 + Math.random() * 900000)}`;
+                const selectedPaket = document.querySelector('input[name="paketTrip"]:checked');
+                const paketKey = selectedPaket.value;
+                const isJabodetabek = paketKey === 'jabodetabek';
+                const mepoLabel = isJabodetabek
+                    ? `Paket A (${titikJemputSelect.value})`
+                    : 'Paket B (Basecamp Camp David Garut • 03.30 WIB)';
+                const pricePerPax = Number(selectedPaket.dataset.price);
+                const payOption = document.querySelector('input[name="opsiPembayaran"]:checked').value;
+
+                const totalBiaya = pricePerPax * pax;
+                const payNow = payOption === 'lunas' ? totalBiaya : DP_PER_PAX * pax;
+                const sisaPelunasan = totalBiaya - payNow;
+                const catatan = document.getElementById('catatanKhusus').value.trim() || '-';
+
+                const baseMayarUrl = payOption === 'dp'
+                    ? MAYAR_CONFIG.dp
+                    : (MAYAR_CONFIG[`full_${paketKey}`] || MAYAR_CONFIG.full_jabodetabek);
+
+                let mayarCheckoutUrl = baseMayarUrl;
+                try {
+                    const urlObj = new URL(baseMayarUrl);
+                    urlObj.searchParams.set('name', participantsData[0].nama);
+                    urlObj.searchParams.set('email', leaderEmail);
+                    urlObj.searchParams.set('mobile', participantsData[0].wa);
+                    urlObj.searchParams.set('qty', String(pax));
+                    urlObj.searchParams.set('quantity', String(pax));
+                    urlObj.searchParams.set('notes', `${bookingCode} | ${formatDateIndo(tanggalInput.value)} | ${mepoLabel} | ${pax} Pax`);
+                    mayarCheckoutUrl = urlObj.toString();
+                } catch (err) {
+                    mayarCheckoutUrl = baseMayarUrl;
+                }
+
+                const pesertaLines = participantsData.map(p =>
+                    `*Peserta #${p.no}*\n` +
+                    `• Nama Lengkap: ${p.nama}\n` +
+                    `• Jenis Identitas: ${p.idTypeLabel}\n` +
+                    `• Nomor Identitas: ${p.idNum}\n` +
+                    `• No. WA: ${p.wa}\n` +
+                    `• Kontak Darurat: ${p.darurat}\n` +
+                    `• Catatan Kesehatan: ${p.kesehatan}`
+                ).join('\n\n');
+
+                latestWaText =
+                    `*PENDAFTARAN OPEN TRIP TEKTOK GUNUNG PAPANDAYAN*
+*DARK PHOENIX Adventure (@darkphoenix.adventure)*
+2.665 MDPL • One Day Trip • Via Camp David
+Kode Booking: *${bookingCode}*
+----------------------------------------
+
+*A. DETAIL KEBERANGKATAN & PEMBAYARAN*
+• Tanggal Keberangkatan: *${formatDateIndo(tanggalInput.value)}*
+• Paket & Meeting Point: *${mepoLabel}*
+• Harga per Pax: ${formatRupiah(pricePerPax)}
+• Jumlah Peserta: *${pax} Orang*
+• Total Biaya Paket: *${formatRupiah(totalBiaya)}*
+• Skema Pembayaran: *${payOption === 'lunas' ? 'Pelunasan Penuh (100%)' : 'DP Awal (Rp200.000/pax)'}*
+• Tagihan Checkout Mayar.id: *${formatRupiah(payNow)}*
+• Sisa Pelunasan (Maks. H-3): ${sisaPelunasan === 0 ? 'Rp0 (Lunas)' : formatRupiah(sisaPelunasan)}
+• Email E-Receipt: ${leaderEmail}
+
+*B. DATA PESERTA (SIMAKSI TWA PAPANDAYAN)*
+${pesertaLines}
+
+*C. CATATAN TAMBAHAN*
+• ${catatan}
+
+*D. PERSETUJUAN*
+• Setuju Syarat & Ketentuan Pendakian Dark Phoenix Adventure (siap membawa kartu identitas resmi asli)
+
+_“Menembus Gelapnya Jalur Malam Menuju Cahaya Puncak”_
+Halo Admin Dark Phoenix Adventure, berikut data pendaftaran & konfirmasi pembayaran via Mayar.id (${bookingCode}). Terima kasih!`;
+
+                modalBookingCode.textContent = bookingCode;
+                modalSkemaLabel.textContent = `${payOption === 'lunas' ? 'Pelunasan Penuh' : 'DP Awal'} • ${pax} Peserta`;
+                modalTotalTagihan.textContent = formatRupiah(payNow);
+                const connBadge = document.getElementById('modalMayarConnBadge');
+                if (connBadge) {
+                    const isRootUrl = baseMayarUrl.replace(/\/+$/, '') === 'https://darkphoenixAdventure.myr.id';
+                    const expectedDp = typeof dpPerPax !== 'undefined' ? dpPerPax : (typeof DP_PER_PAX !== 'undefined' ? DP_PER_PAX : 150000);
+                    const isDpMismatch = payOption === 'dp' && expectedDp !== 150000 && baseMayarUrl.includes('150000');
+                    if (isRootUrl || isDpMismatch) {
+                        connBadge.textContent = isDpMismatch ? '● Nominal Link Berbeda (Konfirmasi Admin)' : '● Link Umum (Konfirmasi Admin)';
+                        connBadge.className = 'text-[10px] text-amber-400 font-semibold';
+                    } else {
+                        connBadge.textContent = '● Terhubung';
+                        connBadge.className = 'text-[10px] text-emerald-400 font-semibold';
+                    }
+                }
+                modalMayarUrlPreview.textContent = mayarCheckoutUrl;
+                modalMayarPayLink.href = mayarCheckoutUrl;
+                modalWhatsappLink.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(latestWaText)}`;
+                modalFormattedText.textContent = latestWaText;
+
+                confirmationModal.classList.remove('hidden');
+                confirmationModal.classList.add('flex');
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                confirmationModal.classList.add('hidden');
+                confirmationModal.classList.remove('flex');
+            });
+
+            confirmationModal.addEventListener('click', (e) => {
+                if (e.target === confirmationModal) {
+                    confirmationModal.classList.add('hidden');
+                    confirmationModal.classList.remove('flex');
+                }
+            });
+
+            modalCopyBtn.addEventListener('click', () => {
+                if (!latestWaText) return;
+                const tempArea = document.createElement('textarea');
+                tempArea.value = latestWaText;
+                tempArea.style.position = 'fixed';
+                tempArea.style.left = '-9999px';
+                document.body.appendChild(tempArea);
+                tempArea.select();
+
+                try {
+                    document.execCommand('copy');
+                    modalCopyLabel.textContent = '✓ Ringkasan Berhasil Disalin!';
+                    showToast('Ringkasan Disalin', 'Detail booking telah disalin ke clipboard.');
+                    setTimeout(() => {
+                        modalCopyLabel.textContent = 'Salin Ringkasan Booking';
+                    }, 2500);
+                } catch (err) {
+                    showToast('Gagal Menyalin', 'Silakan salin ringkasan booking di atas secara manual.', true);
+                } finally {
+                    document.body.removeChild(tempArea);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
